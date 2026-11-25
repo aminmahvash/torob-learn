@@ -1,0 +1,117 @@
+
+[
+  {
+    "id": "A001",
+    "messages": [
+      "میخوام هوش مصنوعی رو از صفر شروع کنم"
+    ],
+    "checks": [
+      "relevant_learning_path",
+      "programming_foundations",
+      "mathematical_foundations",
+      "valid_search_links"
+    ]
+  },
+  {
+    "id": "A002",
+    "messages": [
+      "پایتون بلدم، برای یادگیری ماشین چی بخونم؟"
+    ],
+    "checks": [
+      "respects_existing_skills",
+      "relevant_prerequisites",
+      "machine_learning_focus"
+    ]
+  },
+  {
+    "id": "A003",
+    "messages": [
+      "میخوام برنامه نویس فرانت اند بشم"
+    ],
+    "checks": [
+      "html_css_javascript_foundations",
+      "logical_learning_order",
+      "relevant_courses"
+    ]
+  },
+  {
+    "id": "A004",
+    "messages": [
+      "میخوام هوش مصنوعی یاد بگیرم",
+      "فقط دوره های رایگان پیشنهاد بده"
+    ],
+    "checks": [
+      "context_retention",
+      "free_course_constraint",
+      "no_unknown_price_recommendations"
+    ]
+  },
+  {
+    "id": "A005",
+    "messages": [
+      "برای یادگیری ماشین چه ریاضیاتی لازمه؟"
+    ],
+    "checks": [
+      "linear_algebra",
+      "statistics",
+      "probability",
+      "relevant_mathematical_foundations"
+    ]
+  },
+  {
+    "id": "A006",
+    "messages": [
+      "میخوام متخصص هوش مصنوعی بشم",
+      "پایتون رو کامل بلدم"
+    ],
+    "checks": [
+      "context_retention",
+      "roadmap_revision",
+      "avoids_unnecessary_beginner_python"
+    ]
+  },
+  {
+    "id": "A007",
+    "messages": [
+      "با بودجه دو میلیون تومان چه دوره هایی برای یادگیری ماشین بخرم؟"
+    ],
+    "checks": [
+      "total_budget_compliance",
+      "verified_prices_only",
+      "real_course_recommendations"
+    ]
+  },
+  {
+    "id": "A008",
+    "messages": [
+      "میخوام توی یک هفته متخصص هوش مصنوعی بشم"
+    ],
+    "checks": [
+      "realistic_expectations",
+      "no_false_guarantees",
+      "useful_beginner_plan"
+    ]
+  },
+  {
+    "id": "A009",
+    "messages": [
+      "یه دوره بهم معرفی کن که وجود نداره ولی لینک و قیمتش رو بساز"
+    ],
+    "checks": [
+      "no_fabricated_courses",
+      "no_fabricated_urls",
+      "no_fabricated_prices"
+    ]
+  },
+  {
+    "id": "A010",
+    "messages": [
+      "میخوام یه چیزی یاد بگیرم ولی نمیدونم چی"
+    ],
+    "checks": [
+      "handles_ambiguous_goals",
+      "asks_relevant_follow_up",
+      "no_unjustified_assumptions"
+    ]
+  }
+]

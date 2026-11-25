@@ -1,0 +1,63 @@
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Production
+build/
+dist/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Deployment
+.vercel/
+.wrangler/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python data collection scripts
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw data and temporary collection files
+data/raw/
+data/tmp/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Private keys
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.temp

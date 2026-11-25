@@ -1,0 +1,148 @@
+[
+  {
+    "id": "redesign-test-python-free",
+    "title": "نمونهٔ آزمایشی پایتون مقدماتی",
+    "provider": "فرادرس",
+    "source_url": "https://example.invalid/torob-learn-fixture/python-free",
+    "content_type": "course",
+    "price_toman": 0,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "provider_id": "faradars",
+    "category_id": "programming",
+    "topic_ids": [
+      "python_beginner"
+    ],
+    "level": "beginner",
+    "language": "fa",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "duration_minutes": 90,
+    "has_certificate": false,
+    "project_based": true,
+    "instructor": "مدرس آزمایشی الف",
+    "topics": [
+      "Python"
+    ],
+    "prerequisites": [
+      "مبانی برنامه‌نویسی"
+    ],
+    "syllabus": [
+      "توابع"
+    ],
+    "content_updated_at": "2024-11-20"
+  },
+  {
+    "id": "redesign-test-python-onsite",
+    "title": "نمونهٔ آزمایشی پایتون پیشرفته",
+    "provider": "فرادرس",
+    "source_url": "https://example.invalid/torob-learn-fixture/python-onsite",
+    "content_type": "course",
+    "price_toman": 850000,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "provider_id": "faradars",
+    "category_id": "programming",
+    "level": "advanced",
+    "language": "fa",
+    "original_price_toman": 1000000,
+    "delivery_mode": "onsite",
+    "province": "تهران",
+    "city": "تهران",
+    "duration_minutes": 640,
+    "has_certificate": true,
+    "project_based": true,
+    "instructor": "مدرس آزمایشی ب",
+    "topics": [
+      "پایتون"
+    ],
+    "prerequisites": [
+      "پایتون مقدماتی"
+    ],
+    "syllabus": [
+      "تست نرم‌افزار"
+    ],
+    "content_updated_at": "2025-01-01"
+  },
+  {
+    "id": "redesign-test-python-data",
+    "title": "نمونهٔ آزمایشی علم داده با پایتون",
+    "provider": "مکتب‌خونه",
+    "source_url": "https://example.invalid/torob-learn-fixture/python-data",
+    "content_type": "course",
+    "price_toman": 1200000,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "provider_id": "maktabkhooneh",
+    "category_id": "data_science",
+    "language": "en",
+    "delivery_mode": "hybrid",
+    "online_format": "mixed",
+    "province": "اصفهان",
+    "city": "اصفهان",
+    "duration_minutes": 350,
+    "has_certificate": true,
+    "project_based": false,
+    "topics": [
+      "Python"
+    ]
+  },
+  {
+    "id": "redesign-test-react",
+    "title": "نمونهٔ آزمایشی React",
+    "provider": "تاپ لرن",
+    "source_url": "https://example.invalid/torob-learn-fixture/react",
+    "content_type": "workshop",
+    "price_toman": null,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "category": "توسعه وب",
+    "topics": [
+      "JavaScript"
+    ],
+    "delivery_mode": "online",
+    "online_format": "live"
+  },
+  {
+    "id": "redesign-test-physics-u1",
+    "title": "نمونهٔ آزمایشی فیزیک ۲",
+    "provider": "فرادرس",
+    "source_url": "https://example.invalid/torob-learn-fixture/physics-u1",
+    "content_type": "course",
+    "price_toman": null,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "provider_id": "faradars",
+    "category_id": "basic_sciences",
+    "topics": [
+      "Electricity"
+    ]
+  },
+  {
+    "id": "redesign-test-physics-u2",
+    "title": "نمونهٔ آزمایشی فیزیک عمومی ۲",
+    "provider": "مکتب‌خونه",
+    "source_url": "https://example.invalid/torob-learn-fixture/physics-u2",
+    "content_type": "course",
+    "price_toman": null,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "category": "فنی و مهندسی",
+    "provider_id": "maktabkhooneh"
+  },
+  {
+    "id": "redesign-test-physics-school",
+    "title": "نمونهٔ آزمایشی فیزیک ۲",
+    "provider": "کلاسینو",
+    "source_url": "https://example.invalid/torob-learn-fixture/physics-school",
+    "content_type": "course",
+    "price_toman": null,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "provider_id": "classino",
+    "category_id": "high_school"
+  },
+  {
+    "id": "redesign-test-physics-ambiguous",
+    "title": "نمونهٔ آزمایشی فیزیک ۲",
+    "provider": "گیت",
+    "source_url": "https://example.invalid/torob-learn-fixture/physics-ambiguous",
+    "content_type": "course",
+    "price_toman": null,
+    "collected_at": "2025-01-02T09:00:00Z",
+    "provider_id": "git_ir"
+  }
+]

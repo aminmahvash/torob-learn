@@ -1,0 +1,177 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Torob Learn Course Dataset",
+  "description": "Normalized educational course metadata",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "title",
+      "provider",
+      "source_url",
+      "content_type",
+      "price_toman",
+      "collected_at"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "provider": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://"
+      },
+      "description": {
+        "type": ["string", "null"]
+      },
+      "instructor": {
+        "type": ["string", "null"]
+      },
+      "image_url": {
+        "type": ["string", "null"],
+        "format": "uri",
+        "pattern": "^https?://"
+      },
+      "price_toman": {
+        "type": ["integer", "null"],
+        "minimum": 0
+      },
+      "original_price_toman": {
+        "type": ["integer", "null"],
+        "minimum": 0
+      },
+      "duration_minutes": {
+        "type": ["integer", "null"],
+        "minimum": 1
+      },
+      "level": {
+        "enum": [
+          "beginner",
+          "intermediate",
+          "advanced",
+          "all_levels",
+          null
+        ]
+      },
+      "category": {
+        "type": ["string", "null"]
+      },
+      "category_id": {
+        "type": ["string", "null"],
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "topic_ids": {
+        "type": ["array", "null"],
+        "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "uniqueItems": true
+      },
+      "provider_id": {
+        "type": ["string", "null"],
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "online_format": {
+        "enum": ["recorded", "live", "mixed", null]
+      },
+      "province": {
+        "type": ["string", "null"],
+        "minLength": 1
+      },
+      "city": {
+        "type": ["string", "null"],
+        "minLength": 1
+      },
+      "topics": {
+        "type": ["array", "null"],
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "syllabus": {
+        "type": ["array", "null"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "prerequisites": {
+        "type": ["array", "null"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "has_certificate": {
+        "type": ["boolean", "null"]
+      },
+      "project_based": {
+        "type": ["boolean", "null"]
+      },
+      "content_type": {
+        "enum": [
+          "course",
+          "playlist",
+          "bootcamp",
+          "workshop"
+        ]
+      },
+      "delivery_mode": {
+        "enum": [
+          "online",
+          "onsite",
+          "hybrid",
+          null
+        ]
+      },
+      "language": {
+        "type": ["string", "null"],
+        "description": "BCP 47 language code, such as fa or en"
+      },
+      "rating": {
+        "type": ["number", "null"],
+        "minimum": 0
+      },
+      "rating_scale": {
+        "type": ["number", "null"],
+        "exclusiveMinimum": 0
+      },
+      "rating_count": {
+        "type": ["integer", "null"],
+        "minimum": 0
+      },
+      "student_count": {
+        "type": ["integer", "null"],
+        "minimum": 0
+      },
+      "content_updated_at": {
+        "type": ["string", "null"],
+        "format": "date"
+      },
+      "collected_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "collection_method": {
+        "enum": [
+          "manual",
+          "api",
+          "permitted_scraping",
+          "provider_feed",
+          null
+        ]
+      }
+    }
+  }
+}

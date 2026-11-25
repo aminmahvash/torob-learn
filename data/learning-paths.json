@@ -1,0 +1,76 @@
+
+[
+  {
+    "id": "ai-from-zero",
+    "title": "هوش مصنوعی از صفر",
+    "goal": "artificial-intelligence",
+    "aliases": [
+      "هوش مصنوعی",
+      "یادگیری هوش مصنوعی",
+      "AI",
+      "هوش مصنوعی از صفر"
+    ],
+    "source_type": "predefined",
+    "steps": [
+      {
+        "id": "python",
+        "title": "برنامه‌نویسی پایتون",
+        "description": "یادگیری مبانی برنامه‌نویسی، توابع و ساختمان داده.",
+        "topics": ["python"],
+        "depends_on": [],
+        "optional": false,
+        "search_query": "آموزش پایتون از صفر"
+      },
+      {
+        "id": "mathematics",
+        "title": "ریاضیات هوش مصنوعی",
+        "description": "جبر خطی، آمار، احتمال و مفاهیم پایه مشتق.",
+        "topics": [
+          "linear-algebra",
+          "statistics",
+          "probability",
+          "calculus"
+        ],
+        "depends_on": [],
+        "optional": false,
+        "search_query": "ریاضیات برای یادگیری ماشین"
+      },
+      {
+        "id": "data-analysis",
+        "title": "تحلیل داده",
+        "description": "کار با NumPy و Pandas و آماده‌سازی داده.",
+        "topics": ["numpy", "pandas", "data-analysis"],
+        "depends_on": ["python"],
+        "optional": false,
+        "search_query": "تحلیل داده با پایتون"
+      },
+      {
+        "id": "machine-learning",
+        "title": "یادگیری ماشین",
+        "description": "الگوریتم‌های یادگیری ماشین و ارزیابی مدل‌ها.",
+        "topics": ["machine-learning", "scikit-learn"],
+        "depends_on": ["data-analysis", "mathematics"],
+        "optional": false,
+        "search_query": "آموزش یادگیری ماشین"
+      },
+      {
+        "id": "deep-learning",
+        "title": "یادگیری عمیق",
+        "description": "شبکه‌های عصبی و پیاده‌سازی مدل با PyTorch.",
+        "topics": ["deep-learning", "pytorch"],
+        "depends_on": ["machine-learning"],
+        "optional": false,
+        "search_query": "آموزش یادگیری عمیق PyTorch"
+      },
+      {
+        "id": "llm",
+        "title": "مدل‌های زبانی بزرگ",
+        "description": "آشنایی با Transformer، مدل‌های زبانی و RAG.",
+        "topics": ["transformer", "llm", "rag"],
+        "depends_on": ["deep-learning"],
+        "optional": true,
+        "search_query": "آموزش مدل های زبانی بزرگ"
+      }
+    ]
+  }
+]

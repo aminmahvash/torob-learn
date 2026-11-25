@@ -1,0 +1,303 @@
+[
+  {
+    "id": "school",
+    "slug": "school",
+    "title": "مدرسه و کنکور",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "high_school",
+    "slug": "high-school",
+    "title": "دبیرستان",
+    "parent_id": "school",
+    "aliases": []
+  },
+  {
+    "id": "entrance_exams",
+    "slug": "entrance-exams",
+    "title": "آمادگی کنکور",
+    "parent_id": "school",
+    "aliases": []
+  },
+  {
+    "id": "final_exams",
+    "slug": "final-exams",
+    "title": "امتحانات نهایی",
+    "parent_id": "school",
+    "aliases": []
+  },
+  {
+    "id": "university",
+    "slug": "university",
+    "title": "آموزش دانشگاهی",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "basic_sciences",
+    "slug": "basic-sciences",
+    "title": "علوم پایه",
+    "parent_id": "university",
+    "aliases": []
+  },
+  {
+    "id": "engineering",
+    "slug": "engineering",
+    "title": "فنی و مهندسی",
+    "parent_id": "university",
+    "aliases": []
+  },
+  {
+    "id": "humanities",
+    "slug": "humanities",
+    "title": "علوم انسانی",
+    "parent_id": "university",
+    "aliases": []
+  },
+  {
+    "id": "technology",
+    "slug": "technology",
+    "title": "فناوری و مهارت‌های حرفه‌ای",
+    "parent_id": null,
+    "aliases": [
+      "technology",
+      "فناوری"
+    ]
+  },
+  {
+    "id": "programming",
+    "slug": "programming",
+    "title": "برنامه‌نویسی",
+    "parent_id": "technology",
+    "aliases": [
+      "programming"
+    ]
+  },
+  {
+    "id": "web_development",
+    "slug": "web-development",
+    "title": "توسعه وب",
+    "parent_id": "technology",
+    "aliases": [
+      "web development"
+    ]
+  },
+  {
+    "id": "artificial_intelligence",
+    "slug": "artificial-intelligence",
+    "title": "هوش مصنوعی",
+    "parent_id": "technology",
+    "aliases": [
+      "ai",
+      "artificial intelligence"
+    ]
+  },
+  {
+    "id": "machine_learning",
+    "slug": "machine-learning",
+    "title": "یادگیری ماشین",
+    "parent_id": "artificial_intelligence",
+    "aliases": [
+      "ml",
+      "machine learning"
+    ]
+  },
+  {
+    "id": "deep_learning",
+    "slug": "deep-learning",
+    "title": "یادگیری عمیق",
+    "parent_id": "artificial_intelligence",
+    "aliases": [
+      "deep learning"
+    ]
+  },
+  {
+    "id": "data_science",
+    "slug": "data-science",
+    "title": "علم داده",
+    "parent_id": "technology",
+    "aliases": [
+      "data science",
+      "علوم داده"
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "slug": "cybersecurity",
+    "title": "امنیت سایبری",
+    "parent_id": "technology",
+    "aliases": [
+      "cybersecurity",
+      "امنیت شبکه"
+    ]
+  },
+  {
+    "id": "devops",
+    "slug": "devops",
+    "title": "دواپس",
+    "parent_id": "technology",
+    "aliases": [
+      "DevOps"
+    ]
+  },
+  {
+    "id": "product_design",
+    "slug": "product-design",
+    "title": "طراحی محصول",
+    "parent_id": "technology",
+    "aliases": [
+      "product design",
+      "طراحی تجربه کاربری"
+    ]
+  },
+  {
+    "id": "technology_math",
+    "slug": "technology-math",
+    "title": "ریاضیات کاربردی",
+    "parent_id": "technology",
+    "aliases": [
+      "ریاضیات هوش مصنوعی"
+    ]
+  },
+  {
+    "id": "languages",
+    "slug": "languages",
+    "title": "زبان‌های خارجی",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "english",
+    "slug": "english",
+    "title": "زبان انگلیسی",
+    "parent_id": "languages",
+    "aliases": []
+  },
+  {
+    "id": "german",
+    "slug": "german",
+    "title": "زبان آلمانی",
+    "parent_id": "languages",
+    "aliases": []
+  },
+  {
+    "id": "language_exams",
+    "slug": "language-exams",
+    "title": "آزمون‌های زبان",
+    "parent_id": "languages",
+    "aliases": []
+  },
+  {
+    "id": "arts",
+    "slug": "arts",
+    "title": "هنر و خلاقیت",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "graphic_design",
+    "slug": "graphic-design",
+    "title": "طراحی گرافیک",
+    "parent_id": "arts",
+    "aliases": []
+  },
+  {
+    "id": "photography",
+    "slug": "photography",
+    "title": "عکاسی",
+    "parent_id": "arts",
+    "aliases": []
+  },
+  {
+    "id": "music",
+    "slug": "music",
+    "title": "موسیقی",
+    "parent_id": "arts",
+    "aliases": []
+  },
+  {
+    "id": "business",
+    "slug": "business",
+    "title": "مدیریت و کسب‌وکار",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "marketing",
+    "slug": "marketing",
+    "title": "بازاریابی",
+    "parent_id": "business",
+    "aliases": []
+  },
+  {
+    "id": "finance",
+    "slug": "finance",
+    "title": "مالی و حسابداری",
+    "parent_id": "business",
+    "aliases": []
+  },
+  {
+    "id": "entrepreneurship",
+    "slug": "entrepreneurship",
+    "title": "کارآفرینی",
+    "parent_id": "business",
+    "aliases": []
+  },
+  {
+    "id": "vocational",
+    "slug": "vocational",
+    "title": "آموزش فنی و حرفه‌ای",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "electrical",
+    "slug": "electrical",
+    "title": "برق و الکترونیک",
+    "parent_id": "vocational",
+    "aliases": []
+  },
+  {
+    "id": "mechanics",
+    "slug": "mechanics",
+    "title": "مکانیک و تعمیرات",
+    "parent_id": "vocational",
+    "aliases": []
+  },
+  {
+    "id": "crafts",
+    "slug": "crafts",
+    "title": "مهارت‌های کارگاهی",
+    "parent_id": "vocational",
+    "aliases": []
+  },
+  {
+    "id": "lifestyle",
+    "slug": "lifestyle",
+    "title": "توسعه فردی و سبک زندگی",
+    "parent_id": null,
+    "aliases": []
+  },
+  {
+    "id": "communication",
+    "slug": "communication",
+    "title": "مهارت‌های ارتباطی",
+    "parent_id": "lifestyle",
+    "aliases": []
+  },
+  {
+    "id": "productivity",
+    "slug": "productivity",
+    "title": "مدیریت زمان و بهره‌وری",
+    "parent_id": "lifestyle",
+    "aliases": []
+  },
+  {
+    "id": "health",
+    "slug": "health",
+    "title": "سلامت و تندرستی",
+    "parent_id": "lifestyle",
+    "aliases": []
+  }
+]

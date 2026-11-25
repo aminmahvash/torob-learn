@@ -1,0 +1,37 @@
+[
+  {
+    "id": "fixture-python",
+    "title": "نمونه آزمایشی پایتون",
+    "provider": "ارائه‌دهندهٔ آزمایشی",
+    "source_url": "https://example.invalid/fixtures/python",
+    "content_type": "course",
+    "price_toman": null,
+    "collected_at": "2025-01-01T09:00:00Z"
+  },
+  {
+    "id": "fixture-ml",
+    "title": "نمونه آزمایشی یادگیری ماشین",
+    "provider": "ارائه‌دهندهٔ آزمایشی",
+    "source_url": "https://example.invalid/fixtures/machine-learning",
+    "content_type": "playlist",
+    "description": "تمرین مدل‌سازی با Python و NumPy",
+    "price_toman": 0,
+    "duration_minutes": 95,
+    "has_certificate": false,
+    "topics": ["آمار", "Python"],
+    "collected_at": "2025-01-02T09:00:00Z"
+  },
+  {
+    "id": "fixture-react",
+    "title": "React | نمونه آزمایشی",
+    "provider": "ارائه‌دهندهٔ آزمایشی",
+    "source_url": "https://example.invalid/fixtures/react",
+    "content_type": "workshop",
+    "price_toman": 450000,
+    "original_price_toman": 600000,
+    "level": "intermediate",
+    "has_certificate": true,
+    "topics": ["JavaScript"],
+    "collected_at": "2025-01-02T09:00:00Z"
+  }
+]

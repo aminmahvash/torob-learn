@@ -1,0 +1,188 @@
+[
+  {
+    "id": "python_beginner",
+    "slug": "python-beginner",
+    "title": "پایتون مقدماتی",
+    "english": "Beginner Python",
+    "aliases": [
+      "آموزش پایتون از صفر",
+      "پایتون از صفر",
+      "مبانی پایتون",
+      "Introduction to Python"
+    ],
+    "category_ids": [
+      "programming"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "python_advanced",
+      "python_data"
+    ]
+  },
+  {
+    "id": "python_advanced",
+    "slug": "python-advanced",
+    "title": "پایتون پیشرفته",
+    "english": "Advanced Python",
+    "aliases": [
+      "آموزش پیشرفته پایتون",
+      "آموزش پایتون پیشرفته"
+    ],
+    "category_ids": [
+      "programming"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "python_beginner",
+      "python_ai",
+      "python_web"
+    ]
+  },
+  {
+    "id": "python_data",
+    "slug": "python-data",
+    "title": "پایتون برای علم داده",
+    "english": "Python for Data Science",
+    "aliases": [
+      "علم داده با پایتون",
+      "پایتون برای علوم داده"
+    ],
+    "category_ids": [
+      "data_science",
+      "programming"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "python_beginner",
+      "python_ai"
+    ]
+  },
+  {
+    "id": "python_ai",
+    "slug": "python-ai",
+    "title": "پایتون برای هوش مصنوعی",
+    "english": "Python for AI",
+    "aliases": [
+      "هوش مصنوعی با پایتون",
+      "پایتون برای یادگیری ماشین"
+    ],
+    "category_ids": [
+      "artificial_intelligence",
+      "machine_learning",
+      "programming"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "python_data",
+      "machine_learning"
+    ]
+  },
+  {
+    "id": "python_web",
+    "slug": "python-web",
+    "title": "پایتون برای توسعه وب",
+    "english": "Python for Web Development",
+    "aliases": [
+      "توسعه وب با پایتون",
+      "برنامه‌نویسی وب با پایتون"
+    ],
+    "category_ids": [
+      "web_development",
+      "programming"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "python_beginner",
+      "react"
+    ]
+  },
+  {
+    "id": "machine_learning",
+    "slug": "machine-learning",
+    "title": "یادگیری ماشین",
+    "english": "Machine Learning",
+    "aliases": [
+      "آموزش یادگیری ماشین"
+    ],
+    "category_ids": [
+      "machine_learning"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "deep_learning",
+      "python_ai"
+    ]
+  },
+  {
+    "id": "deep_learning",
+    "slug": "deep-learning",
+    "title": "یادگیری عمیق",
+    "english": "Deep Learning",
+    "aliases": [
+      "آموزش یادگیری عمیق"
+    ],
+    "category_ids": [
+      "deep_learning"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "machine_learning"
+    ]
+  },
+  {
+    "id": "react",
+    "slug": "react",
+    "title": "ری‌اکت",
+    "english": "React",
+    "aliases": [
+      "آموزش React",
+      "آموزش ری‌اکت"
+    ],
+    "category_ids": [
+      "web_development"
+    ],
+    "context": "technology",
+    "related_ids": [
+      "python_web"
+    ]
+  },
+  {
+    "id": "physics_2_university",
+    "slug": "physics-2-university",
+    "title": "فیزیک ۲ دانشگاهی",
+    "english": "University Physics II",
+    "aliases": [
+      "فیزیک عمومی ۲",
+      "فیزیک عمومی 2",
+      "University Physics 2",
+      "General Physics II"
+    ],
+    "category_ids": [
+      "basic_sciences",
+      "engineering"
+    ],
+    "context": "university",
+    "related_ids": [
+      "physics_2_school"
+    ]
+  },
+  {
+    "id": "physics_2_school",
+    "slug": "physics-2-school",
+    "title": "فیزیک ۲ دبیرستان",
+    "english": "High School Physics II",
+    "aliases": [
+      "فیزیک ۲ یازدهم",
+      "فیزیک یازدهم",
+      "High School Physics 2"
+    ],
+    "category_ids": [
+      "high_school",
+      "entrance_exams"
+    ],
+    "context": "school",
+    "related_ids": [
+      "physics_2_university"
+    ]
+  }
+]

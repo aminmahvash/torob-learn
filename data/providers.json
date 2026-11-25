@@ -1,0 +1,106 @@
+[
+  {
+    "id": "faradars",
+    "slug": "faradars",
+    "title": "فرادرس",
+    "english": "Faradars",
+    "website": "https://faradars.org/",
+    "aliases": [
+      "فرا درس"
+    ]
+  },
+  {
+    "id": "maktabkhooneh",
+    "slug": "maktabkhooneh",
+    "title": "مکتب‌خونه",
+    "english": "Maktabkhooneh",
+    "website": "https://maktabkhooneh.org/",
+    "aliases": [
+      "مکتبخونه",
+      "مکتب خونه"
+    ]
+  },
+  {
+    "id": "toplearn",
+    "slug": "toplearn",
+    "title": "تاپ‌لرن",
+    "english": "TopLearn",
+    "website": "https://toplearn.com/",
+    "aliases": [
+      "تاپلرن",
+      "Top Learn"
+    ]
+  },
+  {
+    "id": "sabzlearn",
+    "slug": "sabzlearn",
+    "title": "سبزلرن",
+    "english": "SabzLearn",
+    "website": "https://sabzlearn.ir/",
+    "aliases": [
+      "سبز لرن"
+    ]
+  },
+  {
+    "id": "roocket",
+    "slug": "roocket",
+    "title": "راکت",
+    "english": "Roocket",
+    "website": "https://roocket.ir/",
+    "aliases": []
+  },
+  {
+    "id": "daneshjooyar",
+    "slug": "daneshjooyar",
+    "title": "دانشجویار",
+    "english": "Daneshjooyar",
+    "website": "https://www.daneshjooyar.com/",
+    "aliases": [
+      "دانشجو یار"
+    ]
+  },
+  {
+    "id": "git_ir",
+    "slug": "git-ir",
+    "title": "گیت",
+    "english": "Git.ir",
+    "website": "https://git.ir/",
+    "aliases": []
+  },
+  {
+    "id": "youtube",
+    "slug": "youtube",
+    "title": "یوتیوب",
+    "english": "YouTube",
+    "website": "https://www.youtube.com/",
+    "aliases": [
+      "یو تیوب"
+    ]
+  },
+  {
+    "id": "classino",
+    "slug": "classino",
+    "title": "کلاسینو",
+    "english": "Classino",
+    "website": "https://www.classino.com/",
+    "aliases": []
+  },
+  {
+    "id": "tamland",
+    "slug": "tamland",
+    "title": "تام‌لند",
+    "english": "Tamland",
+    "website": "https://tamland.ir/",
+    "aliases": [
+      "تاملند"
+    ]
+  },
+  {
+    "id": "jaheshino",
+    "slug": "jaheshino",
+    "title": "جهشینو",
+    "english": "Jaheshino",
+    "website": "https://jaheshino.ir/",
+    "aliases": []
+  }
+]

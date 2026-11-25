@@ -1,0 +1,209 @@
+
+[
+  {
+    "id": "Q001",
+    "query": "آموزش پایتون",
+    "category": "keyword",
+    "expected": {
+      "goal_topics": ["python"]
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q002",
+    "query": "آموزش پایتون از صفر",
+    "category": "difficulty",
+    "expected": {
+      "goal_topics": ["python"],
+      "preferred_level": "beginner"
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q003",
+    "query": "دوره رایگان یادگیری ماشین",
+    "category": "price",
+    "expected": {
+      "goal_topics": ["machine-learning"],
+      "max_price_toman": 0
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q004",
+    "query": "آموزش React زیر یک میلیون تومان",
+    "category": "budget",
+    "expected": {
+      "goal_topics": ["react"],
+      "max_price_toman": 1000000
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q005",
+    "query": "پایتون بلدم، میخوام یادگیری ماشین یاد بگیرم",
+    "category": "known_skills",
+    "expected": {
+      "goal_topics": ["machine-learning"],
+      "known_skills": ["python"]
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q006",
+    "query": "دوره هوش مصنوعی با مدرک معتبر",
+    "category": "certificate",
+    "expected": {
+      "goal_topics": ["artificial-intelligence"],
+      "certificate_required": true
+    },
+    "evaluation_note": "Certificate availability does not establish accreditation.",
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q007",
+    "query": "آموزش جنگو کمتر از ۲۰ ساعت",
+    "category": "duration",
+    "expected": {
+      "goal_topics": ["django"],
+      "max_duration_minutes": 1200
+    },
+    "evaluation_note": "The strict less-than duration constraint must be respected.",
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q008",
+    "query": "دوره برنامه نویسی پیشرفته پایتون",
+    "category": "difficulty",
+    "expected": {
+      "goal_topics": ["python"],
+      "preferred_level": "advanced"
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q009",
+    "query": "آموزش جاوا اسکریپت رایگان فارسی",
+    "category": "multiple_constraints",
+    "expected": {
+      "goal_topics": ["javascript"],
+      "max_price_toman": 0,
+      "language": "fa"
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q010",
+    "query": "آموزش یادگیری عمیق با PyTorch",
+    "category": "multiple_topics",
+    "expected": {
+      "goal_topics": ["deep-learning", "pytorch"]
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q011",
+    "query": "پلي ليست آموزش پایتون در يوتيوب",
+    "category": "normalization",
+    "expected": {
+      "goal_topics": ["python"],
+      "content_type": "playlist",
+      "providers": ["youtube"]
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q012",
+    "query": "آموزش React با بودجه ۲٬۰۰۰٬۰۰۰ تومان",
+    "category": "persian_numbers",
+    "expected": {
+      "goal_topics": ["react"],
+      "max_price_toman": 2000000
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q013",
+    "query": "دوره علم داده تا پنج میلیون تومان",
+    "category": "number_words",
+    "expected": {
+      "goal_topics": ["data-science"],
+      "max_price_toman": 5000000
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q014",
+    "query": "میخوام برنامه‌نویسی فرانت‌اند یاد بگیرم",
+    "category": "semantic_intent",
+    "expected": {
+      "goal_topics": ["frontend"]
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q015",
+    "query": "آموزش Python مقدماتی انگلیسی",
+    "category": "mixed_language",
+    "expected": {
+      "goal_topics": ["python"],
+      "preferred_level": "beginner",
+      "language": "en"
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q016",
+    "query": "پایتون بلدم و دو میلیون بودجه دارم",
+    "category": "ambiguous_goal",
+    "expected": {
+      "known_skills": ["python"],
+      "goal_topics": [],
+      "max_price_toman": 2000000,
+      "needs_clarification": true
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q017",
+    "query": "پایتون بلدم، میخوام یادگیری ماشین یاد بگیرم، دو میلیون بودجه دارم و مدرک میخوام",
+    "category": "complex_query",
+    "expected": {
+      "goal_topics": ["machine-learning"],
+      "known_skills": ["python"],
+      "max_price_toman": 2000000,
+      "certificate_required": true
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q018",
+    "query": "آموزش SQL بین ۵۰۰ هزار تا یک میلیون تومان",
+    "category": "price_range",
+    "expected": {
+      "goal_topics": ["sql"],
+      "min_price_toman": 500000,
+      "max_price_toman": 1000000
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q019",
+    "query": "آموزش پایتون از فرادرس و مکتب خونه",
+    "category": "provider_filter",
+    "expected": {
+      "goal_topics": ["python"],
+      "providers": ["faradars", "maktabkhooneh"]
+    },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q020",
+    "query": "آموزش نگهداری فیل آفریقایی",
+    "category": "out_of_domain",
+    "expected": {
+      "behavior": "return_empty_if_no_relevant_courses"
+    },
+    "relevant_course_ids": null
+  }
+]
