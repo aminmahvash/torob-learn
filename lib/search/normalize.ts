@@ -38,6 +38,13 @@ const technicalAliases = {
   pytorch: ["پای تورچ", "پایتورچ", "py torch"],
   numpy: ["نامپای", "نام پای"],
   pandas: ["پانداس"],
+  covariance: ["کوواریانس", "کواریانس"],
+  "covariance-matrix": ["ماتریس کوواریانس", "ماتریس کواریانس", "covariance matrix"],
+  correlation: ["همبستگی", "کورلیشن"],
+  matrix: ["ماتریس", "ماتریس ها", "matrices"],
+  "linear-algebra": ["جبر خطی", "linear algebra"],
+  "matrix-algebra": ["جبر ماتریسی", "matrix algebra"],
+  oop: ["برنامه نویسی شی گرا", "شی گرایی", "object oriented programming"],
 } satisfies Record<string, string[]>;
 
 const aliases = new Map(

@@ -1,16 +1,20 @@
 
-import { ArrowUpLeft, BookOpen, ChevronDown, Compass, Sparkles, X } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowUpLeft, BookOpen, ChevronDown, Compass, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getCourseCatalog } from "@/lib/courses/catalog";
-import { activeFilters, browseParams, browseUrl, getFacets, inScope, matchesFilters, sortCourses, sortLabels, type BrowseState, type CatalogScope } from "@/lib/discovery/browse";
-import { categoryById, suggestedTopics, topicHref, type Topic } from "@/lib/discovery/registry";
+import { activeFilters, browseParams, browseUrl, getFacets, sortLabels, type BrowseState, type CatalogScope } from "@/lib/discovery/browse";
+import { retrieveCourses } from "@/lib/search/retrieve";
+import { liveRuntime } from "@/lib/server/private-runtime";
+import { TopicArtwork } from "./topic-artwork";
+import { categoryById, suggestedTopics, topicById, topicHref, type Topic } from "@/lib/discovery/registry";
 import { formatNumber } from "@/lib/format";
 import { AdvisorButton } from "./advisor";
 import { Breadcrumbs, type Crumb } from "./breadcrumbs";
 import { DesktopFilters, MobileFilters, UrlForm } from "./catalog-filters";
 import { CourseCard } from "./course-card";
 import { ResultState } from "./result-state";
+import { SearchInterpretation } from "./search-interpretation";
 import { RetryButton } from "@/app/results/retry-button";
 
 function AdvisorTeaser() {
@@ -18,7 +22,7 @@ function AdvisorTeaser() {
     <div className="advisor-teaser">
       <Sparkles size={20} aria-hidden="true" />
       <h2>برای شروع کمک می‌خواهید؟</h2>
-      <p>یک مسیر یادگیری از پیش آماده را مرور کنید.</p>
+      <p>هدفتان را بنویسید تا مسیر یادگیری و گزینه‌های فهرست را بررسی کنید.</p>
       <AdvisorButton className="text-button" />
     </div>
   );
@@ -50,78 +54,89 @@ export function CatalogView({ path, state, scope, crumbs, title, description, Ic
 }) {
   const snapshot = getCourseCatalog();
   const catalog = snapshot.ok ? snapshot.catalog : undefined;
-  const scoped = catalog?.courses.filter((course) => inScope(course, scope)) ?? [];
-  const categoryScope = state.category ? { kind: "category" as const, id: state.category } : null;
-  const initialResults = state.query
-    ? catalog?.search(state.query).map(({ course }) => course).filter((course) => inScope(course, scope)) ?? []
-    : scoped;
-  const base = categoryScope ? initialResults.filter((course) => inScope(course, categoryScope)) : initialResults;
-  const results = sortCourses(base.filter((course) => matchesFilters(course, state.filters)), state.sort);
+  const { scoped, base, results, coverage } = retrieveCourses(catalog, state, scope);
+  const categoryScope = state.category;
   const chips = activeFilters(state);
-  const baseParams = [...browseParams({ ...state, filters: {} })];
-  const available = getFacets(base, state.filters, scope.kind === "provider");
+  const baseParams = [...browseParams({ ...state, filters: { exclude_level: state.filters.exclude_level } })];
+  const available = getFacets(base, state.filters, scope.kind === "provider" ? catalog?.courses : undefined);
   const locations = base.flatMap((course) =>
     (course.delivery_mode === "onsite" || course.delivery_mode === "hybrid") && course.province
       ? [{ mode: course.delivery_mode, province: course.province, city: course.city }] : [],
   );
-  const filterProps = { path, stateKey: browseUrl(path, state), active: state.filters, params: baseParams, facets: available, locations };
-  const topicLinks = suggestedTopics(state.query, results, currentTopic);
+  const filterProps = { path, stateKey: browseUrl(path, state), active: state.filters, params: baseParams, facets: available, locations,
+    providerScoped: scope.kind === "provider", missingPrice: base.length > 0 && !base.some((course) => course.price_toman !== null) };
+  const topicLinks = suggestedTopics(state.keywords ?? state.query, results, currentTopic);
   const priceSort = base.some((course) => course.price_toman !== null);
   const durationSort = base.some((course) => course.duration_minutes !== null);
   const options = Object.entries(sortLabels).filter(([key]) => key === "relevance" || key === state.sort ||
     (key.startsWith("price") ? priceSort : durationSort));
   const unavailable = catalog && scoped.length === 0;
   const subtitle = state.query ? <>جست‌وجو برای «<bdi>{state.query}</bdi>»</> : description;
+  const compactResults = scope.kind === "all";
+  const toolbar = (
+    <div className="results-toolbar">
+      <div className="result-count">{catalog ? <><strong>{formatNumber(results.length)}</strong> دوره</> : "نتایج دوره‌ها"}</div>
+      <MobileFilters {...filterProps} />
+      {options.length > 1 && (
+        <UrlForm path={path} className="sort-form">
+          {[...browseParams({ ...state, sort: "relevance" })].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
+          <label className="select-wrap">
+            <span className="sr-only">ترتیب نمایش</span>
+            <select name="sort" key={state.sort} defaultValue={state.sort}>
+              {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            <ChevronDown size={15} aria-hidden="true" />
+          </label>
+          <button type="submit" className="outline-button" aria-label="مرتب‌سازی">
+            <ArrowDownWideNarrow size={17} aria-hidden="true" /><span>مرتب‌سازی</span>
+          </button>
+        </UrlForm>
+      )}
+    </div>
+  );
+  const filterChips = (chips.length > 0 || categoryScope || state.topic) && (
+    <div className="active-filters" aria-label="فیلترهای فعال">
+      {categoryScope && (
+        <Link className="topic-chip chip-active" href={browseUrl(path, { ...state, category: undefined })}>
+          {categoryById.get(categoryScope)?.title}<X size={14} aria-hidden="true" /><span className="sr-only"> حذف دسته</span>
+        </Link>
+      )}
+      {state.topic && (
+        <Link className="topic-chip chip-active" href={browseUrl(path, { ...state, topic: undefined })}>
+          {topicById.get(state.topic)?.title}<X size={14} aria-hidden="true" /><span className="sr-only"> حذف موضوع</span>
+        </Link>
+      )}
+      {chips.map(({ key, text }) => (
+        <Link key={key} className="topic-chip chip-active" href={browseUrl(path, { ...state, filters: { ...state.filters, [key]: undefined } })}>
+          <bdi>{text}</bdi><X size={14} aria-hidden="true" /><span className="sr-only"> حذف فیلتر</span>
+        </Link>
+      ))}
+      <Link className="text-button" href={browseUrl(path, { ...state, category: undefined, topic: undefined, filters: {} })}>پاک کردن همه</Link>
+    </div>
+  );
 
   return (
-    <main id="main-content" tabIndex={-1} className="site-width catalog-page">
+    <main id="main-content" tabIndex={-1} className={compactResults ? "site-width catalog-page search-results" : "site-width catalog-page"}>
       <Breadcrumbs items={crumbs} />
-      <section className="catalog-heading">
-        <span className="heading-icon"><Icon size={27} aria-hidden="true" /></span>
-        <div>
-          <h1>{title}</h1>
-          {subtitle && <p>{subtitle}</p>}
-        </div>
-      </section>
+      {compactResults ? (
+        <h1 className="search-results-heading">{title}</h1>
+      ) : (
+        <section className="catalog-heading">
+          {currentTopic ? <TopicArtwork topicId={currentTopic.id} /> : <span className="heading-icon"><Icon size={27} aria-hidden="true" /></span>}
+          <div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>
+        </section>
+      )}
       {actions}
+      {compactResults && state.query && <SearchInterpretation key={state.query} state={state}
+        remoteEnabled={liveRuntime() && Boolean(process.env.GEMINI_API_KEY)} />}
+      {compactResults && <>{toolbar}{filterChips}</>}
       <div className="catalog-grid">
         <aside className="catalog-sidebar" aria-label="پالایش دوره‌ها">
           <DesktopFilters {...filterProps} />
           <AdvisorTeaser />
         </aside>
         <div className="catalog-main">
-          <div className="results-toolbar">
-            <div className="result-count">{catalog ? <><strong>{formatNumber(results.length)}</strong> دوره</> : "نتایج دوره‌ها"}</div>
-            <MobileFilters {...filterProps} />
-            {options.length > 1 && (
-              <UrlForm path={path} className="sort-form">
-                {[...browseParams({ ...state, sort: "relevance" })].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
-                <label className="select-wrap">
-                  <span className="sr-only">مرتب‌سازی</span>
-                  <select name="sort" key={state.sort} defaultValue={state.sort}>
-                    {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                  </select>
-                  <ChevronDown size={15} aria-hidden="true" />
-                </label>
-                <button type="submit" className="outline-button">مرتب‌سازی</button>
-              </UrlForm>
-            )}
-          </div>
-          {(chips.length > 0 || categoryScope) && (
-            <div className="active-filters" aria-label="فیلترهای فعال">
-              {categoryScope && (
-                <Link className="topic-chip chip-active" href={browseUrl(path, { ...state, category: undefined })}>
-                  {categoryById.get(categoryScope.id)?.title}<X size={14} aria-hidden="true" /><span className="sr-only"> حذف دسته</span>
-                </Link>
-              )}
-              {chips.map(({ key, text }) => (
-                <Link key={key} className="topic-chip chip-active" href={browseUrl(path, { ...state, filters: { ...state.filters, [key]: undefined } })}>
-                  <bdi>{text}</bdi><X size={14} aria-hidden="true" /><span className="sr-only"> حذف فیلتر</span>
-                </Link>
-              ))}
-              <Link className="text-button" href={browseUrl(path, { ...state, category: undefined, filters: {} })}>پاک کردن همه</Link>
-            </div>
-          )}
+          {!compactResults && <>{toolbar}{filterChips}</>}
           {!snapshot.ok ? (
             <ResultState kind="error" title="مشکلی در دریافت اطلاعات پیش آمد." description="برای دریافت فهرست، دوباره تلاش کنید."><RetryButton /></ResultState>
           ) : unavailable ? (
@@ -136,7 +151,9 @@ export function CatalogView({ path, state, scope, crumbs, title, description, Ic
             <ResultState kind="noResults" title="دوره‌ای مطابق این شرایط پیدا نشد." description="عبارت جست‌وجو یا فیلترها را ویرایش کنید." />
           ) : (
             <ul aria-label="دوره‌های پیدا شده" className="course-grid">
-              {results.map((course) => <li key={course.id}><CourseCard course={course} /></li>)}
+              {results.map((course) => <li key={course.id}><CourseCard course={course} mode={catalog?.mode}
+                evidence={coverage.get(course.id)}
+                observedPrice={catalog?.observedPrices?.get(course.id)} /></li>)}
             </ul>
           )}
           <TopicLinks topics={topicLinks} />

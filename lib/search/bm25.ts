@@ -1,12 +1,15 @@
 import type { Course } from "../courses/validate.ts";
+import { topicById } from "../discovery/registry.ts";
 import { tokenize } from "./normalize.ts";
 
-type SearchDocument = Pick<Course, "id" | "title" | "description" | "topics">;
+type SearchDocument = Pick<Course, "id" | "title" | "description" | "topics"> &
+  Partial<Pick<Course, "syllabus" | "prerequisites" | "instructor" | "topic_ids" | "level">>;
 
 const k1 = 1.2;
 const b = 0.75;
 const stopWords = new Set([
   "آموزش", "آموزشی", "دوره", "های", "ها", "از", "تا", "در", "با", "برای", "به", "و",
+  "یه", "یک", "که", "رو", "را", "می", "میخوام", "خوام", "خواهم", "داشته", "باشه", "باشد", "بده",
   "learn", "learning", "course", "courses", "tutorial", "the", "of", "for", "and", "to", "with",
 ]);
 
@@ -22,19 +25,30 @@ export interface SearchHit<T> {
 export function createSearchIndex<T extends SearchDocument>(documents: readonly T[]) {
   const postings = new Map<string, Map<number, number>>();
   const documentLengths = documents.map((course, index) => {
-    const fields = [course.title, course.description ?? "", ...(course.topics ?? [])];
-    const terms = fields.flatMap(searchTerms);
-
-    for (const term of terms) {
-      let frequencies = postings.get(term);
-      if (!frequencies) {
-        frequencies = new Map();
-        postings.set(term, frequencies);
+    const registered = (course.topic_ids ?? []).flatMap((id) => {
+      const topic = topicById.get(id);
+      return topic ? [topic.title, topic.english] : [];
+    });
+    const levelWords = { beginner: "beginner مقدماتی", intermediate: "intermediate متوسط", advanced: "advanced پیشرفته", all_levels: "" };
+    const fields: [readonly string[], number][] = [
+      [[course.title], 1], [[course.description ?? ""], .35], [course.topics ?? [], .65], [registered, .6],
+      [course.syllabus ?? [], 3], [course.prerequisites ?? [], .18], [[course.instructor ?? ""], .75],
+      [[course.level ? levelWords[course.level] : ""], .25],
+    ];
+    let length = 0;
+    for (const [field, weight] of fields) {
+      const terms = field.flatMap(searchTerms);
+      length += terms.length;
+      for (const term of terms) {
+        let frequencies = postings.get(term);
+        if (!frequencies) {
+          frequencies = new Map();
+          postings.set(term, frequencies);
+        }
+        frequencies.set(index, (frequencies.get(index) ?? 0) + weight);
       }
-      frequencies.set(index, (frequencies.get(index) ?? 0) + 1);
     }
-
-    return terms.length;
+    return length;
   });
 
   const documentCount = documentLengths.length;

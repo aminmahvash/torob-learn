@@ -1,35 +1,19 @@
-import { BadgeCheck, BookOpen, Building2, Clock, Layers, Signal } from "lucide-react";
+import { BadgeCheck, Building2, Clock, Layers, Signal } from "lucide-react";
 import Link from "next/link";
-import { courseProviderId, providerById, providerHref } from "@/lib/discovery/registry";
+import { courseHref } from "@/lib/courses/links";
 import { formatLabels, levelLabels } from "@/lib/discovery/browse";
 import type { Course } from "@/lib/courses/validate";
-import { formatDate, formatDuration, formatNumber } from "@/lib/format";
-import { buttonVariants } from "@/components/ui/button";
+import { formatDate, formatDuration } from "@/lib/format";
+import { CompareToggle } from "@/components/comparison";
+import type { CatalogMode, ObservedPrice } from "@/lib/courses/mode";
+import { TopicArtwork } from "./topic-artwork";
+import { SyllabusEvidence } from "./syllabus-evidence";
+import type { ConceptCoverage } from "@/lib/search/concepts";
+import { CourseProviderLink, ExternalCourseLink, ObservedPriceText, PriceDisplay } from "./course-presentation";
 
-function formatPrice(amount: number) {
-  return `${formatNumber(amount)} تومان`;
-}
-
-export function PriceDisplay({ current, original }: { current: number | null; original: number | null }) {
-  return (
-    <div className="text-sm">
-      <p className="font-bold">
-        {current === null ? "قیمت نامشخص" : current === 0 ? "رایگان" : formatPrice(current)}
-      </p>
-      {original !== null && original !== current && (
-        <p className="text-xs text-muted-foreground">
-          قیمت اولیه{" "}
-          <span className={current !== null && original > current ? "line-through" : undefined}>
-            {formatPrice(original)}
-          </span>
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function CourseCard({ course }: { course: Course }) {
-  const provider = providerById.get(courseProviderId(course) ?? "");
+export function CourseCard({ course, mode = "production", observedPrice, evidence }: {
+  course: Course; mode?: CatalogMode; observedPrice?: ObservedPrice; evidence?: ConceptCoverage;
+}) {
   const details = [
     { label: formatLabels[course.content_type], Icon: Layers },
     { label: course.duration_minutes === null ? null : formatDuration(course.duration_minutes), Icon: Clock },
@@ -41,16 +25,16 @@ export function CourseCard({ course }: { course: Course }) {
   ];
 
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-card border border-border bg-card p-4 text-card-foreground sm:p-5">
+    <article className="course-card flex h-full min-w-0 flex-col rounded-card border border-border bg-card p-4 text-card-foreground sm:p-5">
       <div className="flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-button bg-secondary text-secondary-foreground">
-          <BookOpen className="size-5" aria-hidden="true" />
-        </span>
+        <TopicArtwork course={course} />
         <div className="min-w-0">
-          <h2 dir="auto" className="text-lg leading-snug font-semibold wrap-anywhere">{course.title}</h2>
+          <h2 dir="auto" className="text-lg leading-snug font-semibold wrap-anywhere">
+            <Link className="course-primary-link" href={courseHref(course.id)} prefetch={false}>{course.title}</Link>
+          </h2>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary-foreground wrap-anywhere">
             <Building2 className="size-4 shrink-0" aria-hidden="true" />
-            {provider ? <Link href={providerHref(provider.slug)} className="provider-name"><bdi>{provider.title}</bdi></Link> : <bdi>{course.provider}</bdi>}
+            <CourseProviderLink course={course} />
           </p>
         </div>
       </div>
@@ -66,6 +50,7 @@ export function CourseCard({ course }: { course: Course }) {
           </li>
         ))}
       </ul>
+      {evidence && <SyllabusEvidence evidence={evidence} sample={mode === "demo"} />}
       {course.topics && course.topics.length > 0 && (
         <ul aria-label="موضوعات دوره" className="mb-4 flex flex-wrap gap-1.5 text-xs text-secondary-foreground">
           {course.topics.map((topic) => (
@@ -76,10 +61,15 @@ export function CourseCard({ course }: { course: Course }) {
       <div className="mt-auto border-t border-border pt-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <PriceDisplay current={course.price_toman} original={course.original_price_toman} />
-          <a className={buttonVariants({ variant: "outline" })} href={course.source_url} aria-label={`مشاهده در سایت ارائه‌دهنده: ${course.title}`}>
-            مشاهده در سایت ارائه‌دهنده
-          </a>
+          <ExternalCourseLink mode={mode} course={course} outlined />
         </div>
+        {mode === "reference" && <p className="text-sm">مرجع آموزشی · دسترسی تأیید نشده</p>}
+        {mode === "demo" && <p className="text-sm">دوره و قیمت نمونه</p>}
+        {mode === "acquisition" && <div className="mt-2 text-sm text-muted-foreground">
+          <p>دسترسی به دوره تأیید نشده</p>
+          {observedPrice && <ObservedPriceText observation={observedPrice} />}
+        </div>}
+        <CompareToggle id={course.id} title={course.title} mode={mode} />
         <p className="mt-2 text-xs text-muted-foreground">
           تاریخ گردآوری داده‌ها: <time dateTime={course.collected_at}>{formatDate(course.collected_at)}</time>
         </p>

@@ -43,7 +43,11 @@ const providerNames = new Map(providers.flatMap((item) =>
 ));
 
 export function courseProviderId(course: Course) {
-  return course.provider_id ?? providerNames.get(lookupKey(course.provider)) ?? null;
+  return course.provider_id ?? registeredProviderId(course.provider);
+}
+
+export function registeredProviderId(value: string) {
+  return providerNames.get(lookupKey(value)) ?? null;
 }
 
 function metadataCategoryId(course: Course) {
@@ -59,6 +63,10 @@ function matchesTopicName(text: string, topicId: string) {
   return topicNames.get(topicId)?.some((name) => key.includes(" " + name + " ")) ?? false;
 }
 
+export function matchingTopicIds(text: string) {
+  return topics.filter((topic) => matchesTopicName(text, topic.id)).map((topic) => topic.id);
+}
+
 function isPhysicsTwo(text: string) {
   return /(?:^| )(?:فیزیک (?:2|دو)|physics (?:2|ii))(?: |$)/u.test(lookupKey(text));
 }
@@ -69,10 +77,10 @@ export function courseTopicIds(course: Course): string[] {
   const categoryId = metadataCategoryId(course);
   const categoryContext = categoryId ? categoryPath(categoryId)[0]?.id : undefined;
   const namedTopics = topics.filter((topic) => descriptors.some((text) => matchesTopicName(text, topic.id)));
-  const hasNamedAcademicTopic = namedTopics.some((topic) => topic.context !== "technology");
+  const hasNamedAcademicTopic = namedTopics.some((topic) => topic.context === "school" || topic.context === "university");
   const ids = topics.filter((topic) => {
     if (namedTopics.includes(topic)) {
-      return topic.context === "technology" || categoryContext === undefined || categoryContext === topic.context;
+      return topic.context === "technology" || topic.context === "general" || categoryContext === undefined || categoryContext === topic.context;
     }
     if (topic.context === "university" || topic.context === "school") {
       return !hasNamedAcademicTopic && categoryContext === topic.context && descriptors.some(isPhysicsTwo);

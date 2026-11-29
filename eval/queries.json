@@ -35,7 +35,7 @@
     "category": "budget",
     "expected": {
       "goal_topics": ["react"],
-      "max_price_toman": 1000000
+      "max_price_toman": 999999
     },
     "relevant_course_ids": null
   },
@@ -66,7 +66,7 @@
     "category": "duration",
     "expected": {
       "goal_topics": ["django"],
-      "max_duration_minutes": 1200
+      "max_duration_minutes": 1199
     },
     "evaluation_note": "The strict less-than duration constraint must be respected.",
     "relevant_course_ids": null
@@ -204,6 +204,55 @@
     "expected": {
       "behavior": "return_empty_if_no_relevant_courses"
     },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q021",
+    "query": "آموزش پایتون بیشتر از ٨٥٠٬٠٠٠ تومان با گواهی و پروژه داشته باشه",
+    "category": "strict_minimum",
+    "expected": { "goal_topics": ["python"], "min_price_toman": 850001, "certificate_required": true, "project": true },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q022",
+    "query": "دوره React به جز تاپ‌لرن و بدون مدرک، حضوری نباشه",
+    "category": "negative_constraints",
+    "expected": { "goal_topics": ["react"], "exclude_provider": "toplearn", "certificate_required": false, "exclude_delivery": "onsite" },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q023",
+    "query": "پایتون از یک میلیون تا دو میلیون و پانصد هزار تومان و حداکثر سه ساعت",
+    "category": "compound_numbers",
+    "expected": { "goal_topics": ["python"], "min_price_toman": 1000000, "max_price_toman": 2500000, "max_duration_minutes": 180 },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q024",
+    "query": "دورهٔ فیزیک ۲",
+    "category": "ambiguous_academic_level",
+    "expected": { "topic_ids": [], "needs_clarification": true },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q025",
+    "query": "پایتون حضوری در تهران و کمتر از ۱۰٬۰۰۰٬۰۰۰ ریال",
+    "category": "location_and_rial",
+    "expected": { "goal_topics": ["python"], "max_price_toman": 999999, "delivery": "onsite", "city": "تهران" },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q026",
+    "query": "آموزش هوش مصنوعی فقط از دانشگاه نمونه",
+    "category": "unresolved_provider",
+    "expected": { "goal_topics": ["artificial-intelligence"], "needs_clarification": true },
+    "relevant_course_ids": null
+  },
+  {
+    "id": "Q027",
+    "query": "فیزیک ۲ دانشگاهی حداقل یک ساعت و نیم",
+    "category": "explicit_academic_level",
+    "expected": { "topic_ids": ["physics_2_university"], "min_duration_minutes": 90 },
     "relevant_course_ids": null
   }
 ]

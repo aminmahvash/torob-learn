@@ -1,0 +1,72 @@
+{
+  "_instructions": "Copy only the entry object into courses.manual.json and replace required placeholders. See docs/MANUAL_DATA_ENTRY.md.",
+  "_required_course_fields": [
+    "id",
+    "title",
+    "provider_id",
+    "source_url",
+    "content_type",
+    "price_toman",
+    "collected_at"
+  ],
+  "entry": {
+    "course": {
+      "id": "",
+      "title": "",
+      "provider_id": "",
+      "provider": null,
+      "source_url": "",
+      "content_type": null,
+      "price_toman": null,
+      "collected_at": "",
+      "collection_method": "manual",
+      "description": null,
+      "instructor": null,
+      "image_url": null,
+      "original_price_toman": null,
+      "duration_minutes": null,
+      "level": null,
+      "category": null,
+      "category_id": null,
+      "topic_ids": null,
+      "online_format": null,
+      "province": null,
+      "city": null,
+      "topics": null,
+      "syllabus": null,
+      "prerequisites": null,
+      "has_certificate": null,
+      "project_based": null,
+      "delivery_mode": null,
+      "language": null,
+      "rating": null,
+      "rating_scale": null,
+      "rating_count": null,
+      "student_count": null,
+      "content_updated_at": null
+    },
+    "verification": {
+      "status": "unverified",
+      "checked_at": null,
+      "method": null,
+      "evidence_url": null,
+      "price_verified_at": null,
+      "price_evidence_url": null,
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "pending",
+        "basis": null,
+        "evidence_url": null
+      },
+      "note": null
+    }
+  },
+  "_playlist_observation": {
+    "exists": null,
+    "visibility": null,
+    "playback": null
+  }
+}

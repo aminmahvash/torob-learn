@@ -3,7 +3,7 @@
 
 ## 1. Project Overview
 
-Torob Learn (ترب آموزش) is an independent AI-powered educational
+Torob Learn (ترب لرن) is an independent AI-powered educational
 course search and comparison engine designed for the Torob
 AI Product Manager hiring challenge.
 

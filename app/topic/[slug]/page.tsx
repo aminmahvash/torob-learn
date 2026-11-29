@@ -19,7 +19,7 @@ export default async function TopicPage({ params, searchParams }: Props) {
   if (!topic) notFound();
   const path = categoryPath(topic.category_ids[0]);
   const description = topic.context === "university" ? "درس دانشگاهی"
-    : topic.context === "school" ? "درس دبیرستان" : "موضوع آموزشی فناوری";
+    : topic.context === "school" ? "درس دبیرستان" : topic.context === "technology" ? "موضوع آموزشی فناوری" : "موضوع آموزشی";
   return (
     <CatalogView path={topicHref(slug)} state={parseBrowseState(raw)} scope={{ kind: "topic", id: topic.id }}
       title={topic.title} description={description} Icon={LibraryBig} currentTopic={topic} outsideFocus={topic.context !== "technology"}

@@ -2,10 +2,10 @@
 import { Building2, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CatalogView } from "@/components/catalog-view";
 import { getCourseCatalog } from "@/lib/courses/catalog";
-import { browseUrl, inScope, parseBrowseState, type UrlValues } from "@/lib/discovery/browse";
+import { browseUrl, inScope, parseBrowseState, providerFilterLeavesScope, type UrlValues } from "@/lib/discovery/browse";
 import { categoryChildren, courseCategoryIds, providerHref, providers, topCategories } from "@/lib/discovery/registry";
 import { formatNumber } from "@/lib/format";
 
@@ -22,6 +22,7 @@ export default async function ProviderPage({ params, searchParams }: Props) {
   const path = providerHref(slug);
   const scope = { kind: "provider" as const, id: provider.id };
   const state = parseBrowseState(raw);
+  if (providerFilterLeavesScope(state, provider.id)) redirect(browseUrl("/results", { ...state, category: undefined, topic: undefined }));
   const snapshot = getCourseCatalog();
   const courses = snapshot.ok ? snapshot.catalog.courses.filter((course) => inScope(course, scope)) : [];
   const ids = new Set(courses.flatMap(courseCategoryIds));
@@ -34,7 +35,7 @@ export default async function ProviderPage({ params, searchParams }: Props) {
     <CatalogView path={path} state={state} scope={scope} title={provider.title} description={description}
       crumbs={[{ label: "ارائه‌دهندگان", href: "/providers" }, { label: provider.title }]} Icon={Building2}
       actions={<div className="provider-actions catalog-links">
-        <a className="outline-button" href={provider.website}><ExternalLink size={16} aria-hidden="true" /> سایت اصلی {provider.title}</a>
+        <a className="outline-button" href={provider.website}><ExternalLink size={16} aria-hidden="true" /> وب‌سایت رسمی ارائه‌دهنده</a>
         <nav aria-label="دسته‌های این ارائه‌دهنده" className="chip-list">
           <Link className={!state.category ? "topic-chip chip-active" : "topic-chip"} href={browseUrl(path, { ...state, category: undefined })}>
             همهٔ دسته‌ها

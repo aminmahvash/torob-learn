@@ -34,7 +34,7 @@ rate limits or other access restrictions.
 |---|---|---|---|
 | Faradars | faradars | P0 | Pending Review |
 | Maktabkhooneh | maktabkhooneh | P0 | Pending Review |
-| TopLearn | toplearn | P0 | Pending Review |
+| TopLearn | toplearn | P0 | Restricted |
 | YouTube | youtube | P0 | Pending Review |
 | SabzLearn | sabzlearn | P1 | Pending Review |
 | Roocket | roocket | P1 | Pending Review |
@@ -42,6 +42,18 @@ rate limits or other access restrictions.
 | Quera | quera | P2 | Pending Review |
 
 Priority does not imply permission or verified availability.
+
+---
+
+### Three-provider pilot review (2026-11-25)
+
+| Source | Result | Evidence and blocker |
+|---|---|---|
+| Faradars | Pending Review | [robots.txt](https://faradars.org/robots.txt) lists a sitemap and disallows paths including `/product/` and `/rss/`. The official [machine-readable guide](https://faradars.org/llms.txt) points to public course pages for current details. The guide provides discovery links, and the [published policy](https://faradars.org/privacy-policy) covers privacy. Neither documents permission to collect and reuse catalog metadata in Torob Learn. |
+| Maktabkhooneh | Pending Review | [robots.txt](https://maktabkhooneh.org/robots.txt) lists a sitemap and excludes search, preview, and account-related paths. The [terms](https://maktabkhooneh.org/tos/) restrict redistribution of course content and do not address a catalog metadata grant. The [reseller program](https://maktabkhooneh.org/landings/reseller/) covers organizational sales. No applicable catalog feed or reuse grant was verified. |
+| TopLearn | Restricted | The public catalog and [robots.txt](https://toplearn.com/robots.txt) were reachable. The robots file allows crawling and lists a sitemap. The [site terms and copyright notice](https://toplearn.com/page/terms) restrict copying and course redistribution, and no separate metadata reuse grant was verified. |
+
+Pilot result: zero eligible sources and zero collected records. An adapter and staging dataset require a documented grant for the proposed fields and reuse, or a provider-approved export whose terms cover the pilot. Production data is unchanged.
 
 ---
 
@@ -231,9 +243,9 @@ for final purchase information.
 
 | Provider | Reviewed At | Decision | Evidence |
 |---|---|---|---|
-| Faradars | Pending | Pending Review | Pending |
-| Maktabkhooneh | Pending | Pending Review | Pending |
-| TopLearn | Pending | Pending Review | Pending |
+| Faradars | 2026-11-25 | Pending Review | Three-provider pilot review |
+| Maktabkhooneh | 2026-11-25 | Pending Review | Three-provider pilot review |
+| TopLearn | 2026-11-25 | Restricted | Three-provider pilot review |
 | YouTube | Pending | Pending Review | Pending |
 
 ---
@@ -273,3 +285,37 @@ Prioritize course coverage across complete learning paths
 instead of collecting many similar courses for one topic.
 
 Do not fabricate records when course coverage is incomplete.
+## Open-index catalog verification — 2026-11-25
+
+The previous source decisions still govern direct acquisition. The licensed Persian index supplies reference metadata and attribution. Its license covers the index and provides no reuse grant for linked course content or current offer metadata.
+
+The catalog review checked all 51 references for URL structure, attributed identity, provider mapping, and index-derived topics and formats. Of the 23 YouTube public playlist lookups, 14 returned older metadata snapshots, seven were throttled, and two failed to retrieve the page. No lookup established current full playback or free access. The verification manifest records these observations. No API credential was available and no YouTube API data was collected. [YouTube Terms](https://www.youtube.com/t/terms) · [API policies](https://developers.google.com/youtube/terms/developer-policies/)
+
+Commercial listings remain unverified for availability and price. Ten references keep hostnames because the registry has no verified match. The manual workflow supports authorized provider and independent instructor submissions.
+
+## Owner-submitted link review (2026-11-26)
+
+`npm run import:course-targets -- --input <pasted-list.txt>` stages the owner’s seven-column text list into `data/staging/acquisition.targets.json`. It checks URL syntax, matches registered provider hosts, flags duplicate URLs, and links exact matches to the existing attributed index. The queue preserves the original row, title and URL, and records the input and index checksums. The importer operates on local files. The catalog merger and publisher consume the existing catalog inputs only.
+
+| Result | Count |
+| --- | ---: |
+| Submitted URLs with valid syntax | 70 |
+| Course-like paths pending review | 42 |
+| TopLearn short links requiring destination review | 8 |
+| Faradars learning paths | 4 |
+| Classino package pages | 4 |
+| YouTube search pages | 12 |
+| URLs matching a registered provider domain | 64 |
+| Exact overlap with the existing 51-reference index | 1 |
+| Duplicate submitted URLs | 0 |
+| New verified, publication-eligible course records | 0 |
+
+Rows 53–55 use `tamedu.ir`, which differs from Tamland’s registered `tamland.ir`. Rows 56–58 use `biomaze.ir`, which lacks a registry entry. Both require identity verification. Row 39 matches the existing SabzLearn Python reference. Its index attribution and unverified availability status still apply. The remaining URL classifications are based on path and host and leave reachability and identity open.
+
+### SabzLearn pilot decision
+
+**Restricted.** Three submitted listings, [HTML](https://sabzlearn.ir/course/html-tutorial/), [Python](https://sabzlearn.ir/course/python/) and [JavaScript](https://sabzlearn.ir/course/java-script-zero-to-hero/), expose titles, an offer display, duration, delivery details, and syllabus text in the public page view. An offer display gives no evidence of full-course free access. The Python page gives different duration figures in its summary and body. Verify a single agreed duration with the provider before mapping it. The [robots file](https://sabzlearn.ir/robots.txt) lists a sitemap and excludes lesson and account paths. The [official terms](https://sabzlearn.ir/terms-conditions/) reserve use of product listings and prices and restrict automated extraction. A documented catalog feed or written grant was not found. JSON-LD was not verified. We stopped at page assessment, retained the previously licensed index reference, and stored no extracted offer metadata or course content.
+
+The existing Faradars, Maktabkhooneh and TopLearn decisions above still govern their submitted URLs. Other supplied providers remain pending targeted review. YouTube rows need a direct video or playlist identity and the relevant access and reuse checks. The authorized path for a later 5–10-record pilot is a provider-supplied export or explicit grant followed by the [manual catalog workflow](MANUAL_DATA_ENTRY.md).
+
+Keep each future API, feed, sitemap discovery, structured metadata or HTML adapter separate. Use the provider registry for identity, the shared course schema for normalized records, and the existing evidence, merge and publication checks for catalog entry. Record the grant and required attribution per source. Sitemaps provide discovery only. Rate limits and field coverage must come from the authorized source. Imported prices, certificate status, and exact level or duration require evidence. Use the published catalog interfaces for future advisor retrieval. Evaluate a separately labeled reference-discovery mode only after attribution and publication rules for index references are reviewed.

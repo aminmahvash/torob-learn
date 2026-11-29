@@ -2,7 +2,7 @@
 import type { Course } from "../courses/validate.ts";
 import { formatNumber } from "../format.ts";
 import { normalizePersian } from "../search/normalize.ts";
-import { categoryById, courseCategoryIds, courseProviderId, courseTopicIds, providerById } from "./registry.ts";
+import { categoryById, courseCategoryIds, courseProviderId, courseTopicIds, providerById, registeredProviderId, topicById } from "./registry.ts";
 
 export const sortLabels = {
   relevance: "مرتبط‌ترین",
@@ -16,11 +16,11 @@ export const levelLabels = {
   beginner: "مقدماتی", intermediate: "متوسط", advanced: "پیشرفته", all_levels: "همهٔ سطح‌ها",
 };
 export const formatLabels = { course: "دوره", playlist: "فهرست پخش", bootcamp: "بوت‌کمپ", workshop: "کارگاه" };
-const deliveryLabels = { online: "آنلاین", onsite: "حضوری", hybrid: "ترکیبی" };
-const onlineLabels = { recorded: "ضبط‌شده", live: "آنلاین زنده", mixed: "زنده و ضبط‌شده" };
-const booleanLabels = { true: "دارد", false: "ندارد" };
+export const deliveryLabels = { online: "آنلاین", onsite: "حضوری", hybrid: "ترکیبی" };
+export const onlineLabels = { recorded: "ضبط‌شده", live: "آنلاین زنده", mixed: "زنده و ضبط‌شده" };
+export const booleanLabels = { true: "دارد", false: "ندارد" };
 const priceLabels = { free: "رایگان", paid: "غیررایگان" };
-const languageLabels: Record<string, string> = { fa: "فارسی", en: "انگلیسی", ar: "عربی", de: "آلمانی", fr: "فرانسوی", tr: "ترکی" };
+export const languageLabels: Record<string, string> = { fa: "فارسی", en: "انگلیسی", ar: "عربی", de: "آلمانی", fr: "فرانسوی", tr: "ترکی" };
 
 type FilterDefinition = {
   label: string;
@@ -29,6 +29,7 @@ type FilterDefinition = {
   options?: Record<string, string>;
   read: (course: Course) => string | number | readonly string[] | null;
   compare?: "min" | "max";
+  exclude?: boolean;
 };
 
 function booleanValue(value: boolean | null) {
@@ -41,12 +42,17 @@ export const filterDefinitions = {
   pricing: { label: "نوع قیمت", group: "price", options: priceLabels, read: (course) => course.price_toman === null ? null : course.price_toman === 0 ? "free" : "paid" },
   language: { label: "زبان دوره", group: "primary", read: (course) => course.language?.toLowerCase() ?? null },
   provider: { label: "ارائه‌دهنده", group: "primary", read: (course) => courseProviderId(course) ?? course.provider },
+  exclude_provider: { label: "به‌جز ارائه‌دهنده", group: "advanced", exclude: true, read: (course) => courseProviderId(course) },
   delivery: { label: "شیوه برگزاری", group: "primary", options: deliveryLabels, read: (course) => course.delivery_mode },
   level: { label: "سطح دوره", group: "primary", options: levelLabels, read: (course) => course.level },
+  exclude_level: { label: "به‌جز سطح", group: "advanced", options: levelLabels, exclude: true, read: (course) => course.level },
+  exclude_language: { label: "به‌جز زبان", group: "advanced", exclude: true, read: (course) => course.language?.toLowerCase() ?? null },
+  exclude_delivery: { label: "به‌جز شیوه برگزاری", group: "advanced", options: deliveryLabels, exclude: true, read: (course) => course.delivery_mode },
   province: { label: "استان", group: "location", read: (course) => course.province },
   city: { label: "شهر", group: "location", read: (course) => course.city },
   certificate: { label: "مدرک پایان دوره", group: "advanced", options: booleanLabels, read: (course) => booleanValue(course.has_certificate) },
   max_minutes: { label: "حداکثر مدت (دقیقه)", group: "advanced", kind: "number", read: (course) => course.duration_minutes, compare: "max" },
+  min_minutes: { label: "حداقل مدت (دقیقه)", group: "advanced", kind: "number", read: (course) => course.duration_minutes, compare: "min" },
   project: { label: "پروژه عملی", group: "advanced", options: booleanLabels, read: (course) => booleanValue(course.project_based) },
   prerequisite: { label: "پیش‌نیاز", group: "advanced", read: (course) => course.prerequisites },
   syllabus: { label: "سرفصل", group: "advanced", read: (course) => course.syllabus },
@@ -62,6 +68,8 @@ export type UrlValues = Record<string, string | string[] | undefined>;
 export type CatalogScope = { kind: "all" } | { kind: "category" | "provider" | "topic"; id: string };
 export type BrowseState = {
   query: string;
+  keywords?: string;
+  topic?: string;
   category: string | undefined;
   sort: Sort;
   filters: Partial<Record<FilterKey, string>>;
@@ -85,6 +93,13 @@ export function parseBrowseNumber(raw: string): string | null {
 export function parseBrowseState(params: UrlValues): BrowseState {
   const filters: BrowseState["filters"] = {};
   for (const key of keys) {
+    if (key === "provider" || key === "exclude_provider") {
+      const submitted = params[key];
+      const ids = (Array.isArray(submitted) ? submitted : [submitted ?? ""]).join(",").split(",").map((value) => value.trim()).filter(Boolean);
+      const normalized = [...new Set(ids.map((value) => registeredProviderId(value) ?? value))].sort().join(",");
+      if (normalized && normalized.length <= 240) filters[key] = normalized;
+      continue;
+    }
     const raw = readValue(params, key);
     if (!raw) continue;
     const { kind, options } = filterSpec(key);
@@ -102,8 +117,11 @@ export function parseBrowseState(params: UrlValues): BrowseState {
   }
   const sort = readValue(params, "sort");
   const category = readValue(params, "category");
+  const topic = readValue(params, "topic");
   return {
     query: readValue(params, "q"),
+    ...(readValue(params, "keywords") ? { keywords: readValue(params, "keywords").slice(0, 500) } : {}),
+    ...(topicById.has(topic) ? { topic } : {}),
     category: categoryById.has(category) ? category : undefined,
     sort: Object.hasOwn(sortLabels, sort) ? sort as Sort : "relevance",
     filters,
@@ -113,6 +131,8 @@ export function parseBrowseState(params: UrlValues): BrowseState {
 export function browseParams(state: BrowseState) {
   const params = new URLSearchParams();
   if (state.query) params.set("q", state.query);
+  if (state.keywords) params.set("keywords", state.keywords);
+  if (state.topic) params.set("topic", state.topic);
   if (state.category) params.set("category", state.category);
   if (state.sort !== "relevance") params.set("sort", state.sort);
   for (const key of keys) {
@@ -125,6 +145,20 @@ export function browseParams(state: BrowseState) {
 export function browseUrl(path: string, state: BrowseState) {
   const query = browseParams(state).toString();
   return query ? path + "?" + query : path;
+}
+
+export function globalSearchFields(path: string, params: UrlValues) {
+  if (path !== "/results") return [];
+  const current = parseBrowseState(params);
+  if (current.filters.delivery === "online") {
+    delete current.filters.city;
+    delete current.filters.province;
+  }
+  return [...browseParams({ query: "", category: undefined, sort: current.sort, filters: current.filters })];
+}
+
+export function providerFilterLeavesScope(state: BrowseState, providerId: string) {
+  return Boolean(state.filters.provider && state.filters.provider !== providerId);
 }
 
 export function inScope(course: Course, scope: CatalogScope) {
@@ -151,7 +185,12 @@ export function matchesFilters(course: Course, filters: BrowseState["filters"]) 
     }
     if (spec.kind === "date") return typeof actual === "string" && actual >= expected;
     if (key === "online_format" && actual === "mixed") return true;
-    return typeof actual === "string" ? actual === expected : typeof actual !== "number" && actual.includes(expected);
+    if (key === "provider" || key === "exclude_provider") {
+      const matched = typeof actual === "string" && expected.split(",").includes(actual);
+      return spec.exclude ? !matched : matched;
+    }
+    const matched = typeof actual === "string" ? actual === expected : typeof actual !== "number" && actual.includes(expected);
+    return spec.exclude ? !matched : matched;
   });
 }
 
@@ -169,8 +208,8 @@ export function sortCourses(courses: Course[], sort: Sort) {
 }
 
 function optionLabel(key: FilterKey, value: string) {
-  if (key === "provider") return providerById.get(value)?.title ?? value;
-  if (key === "language") return languageLabels[value] ?? value;
+  if (key === "provider" || key === "exclude_provider") return value.split(",").map((id) => providerById.get(id)?.title ?? id).join("، ");
+  if (key === "language" || key === "exclude_language") return languageLabels[value] ?? value;
   const spec = filterSpec(key);
   if (spec.kind === "number") return formatNumber(Number(value));
   if (spec.kind === "date") return new Intl.NumberFormat("fa-IR", { useGrouping: false }).format(Number(value.slice(0, 4))) +
@@ -186,12 +225,13 @@ export type Facet = {
   options: { value: string; label: string }[];
 };
 
-export function getFacets(courses: readonly Course[], active: BrowseState["filters"], providerScoped = false): Facet[] {
+export function getFacets(courses: readonly Course[], active: BrowseState["filters"], providerChoices = courses): Facet[] {
   return keys.flatMap((key) => {
-    if (key === "provider" && providerScoped && active.provider === undefined) return [];
+    // The exclusion still works in URLs and intelligent search, and has its own removable chip.
+    if (key === "exclude_level") return [];
     const spec = filterSpec(key);
     const values = new Set<string>();
-    for (const course of courses) {
+    for (const course of key === "provider" ? providerChoices : courses) {
       const value = spec.read(course);
       if (value === null) continue;
       if (typeof value === "string" || typeof value === "number") {
@@ -205,7 +245,9 @@ export function getFacets(courses: readonly Course[], active: BrowseState["filte
       }
     }
     const selected = active[key];
-    if (selected !== undefined) values.add(selected);
+    if (selected !== undefined) {
+      for (const value of key === "provider" ? selected.split(",") : [selected]) values.add(value);
+    }
     if (!values.size) return [];
     const options = spec.kind ? [] : [...values].map((value) => ({ value, label: optionLabel(key, value) }))
       .sort((left, right) => left.label.localeCompare(right.label, "fa"));

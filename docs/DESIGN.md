@@ -1,27 +1,27 @@
 
 # Torob Learn — Design Specification
 
-Version 2.0
+Version 2.1
 
 ## 1. Product direction
 
-Torob Learn is a search-first Persian educational discovery product with an independent identity. Keep search prominent, preserve original provider attribution, and make catalog coverage visible. Favor a neutral canvas, focused indigo accents, moderate whitespace, subtle borders, and concise Persian copy.
+Torob Learn (ترب لرن) is a search-first Persian educational discovery product with an independent indigo wordmark and reusable SVG book mark. Keep search prominent, preserve original provider attribution, and make catalog coverage visible. Favor a neutral canvas, focused indigo accents, moderate whitespace, subtle borders, and concise Persian copy.
 
 Avoid large advertising banners, carousels, excessive animation, gradients, and invented social proof or catalog counts.
 
 ## 2. Navigation and page structure
 
-The sticky global header has two rows. The primary row contains the independent wordmark, header search outside the homepage, Learning Advisor entry, and theme control. The second row contains the category list, provider directory entry, and a hierarchical category menu. On narrow screens the category row scrolls horizontally and the menu opens as a drawer.
+The sticky global header has two rows. The primary row contains the independent wordmark, header search outside the homepage, Learning Advisor entry, and theme control. Desktop shows three category shortcuts, the provider directory, and «همه دسته‌بندی‌ها». The hierarchy opens in a nonmodal desktop panel with short pointer delays, focus and click activation, and Escape dismissal. The hierarchy opens in a vertically scrollable drawer on narrow screens. The two rows measure 96px normally and 62px when scrolled on desktop. A fixed-height sticky slot keeps the content position stable. Touch layouts keep 44px controls.
 
 | Route | Structure |
 | --- | --- |
-| `/` | Large central search, examples, eight category shortcuts, topic links, recent searches, and advisor entry. |
-| `/results?q=…` | Header search, breadcrumbs, query, real count, sort, filter controls, individual course cards, and related topics. |
+| `/` | Centered brand, short value proposition, central search, and a secondary entry to the advisor conversation. |
+| `/results?q=…` | Header search, compact breadcrumbs and 19px title, count and controls above the aligned filter sidebar and course grid, with related topics below the cards. |
 | `/categories/[slug]` | Breadcrumbs, nested categories, topic links, coverage state, and a category-scoped catalog. |
 | `/topic/[slug]` | Breadcrumbs, academic context, related categories and topics, and individual courses covering the topic. |
 | `/providers`, `/providers/[slug]` | Directory with catalog status, then provider details, original website, restricted search, categories, filters, and sorting. |
 
-On results, category, topic, and provider pages, the only search form is in the header. The homepage uses the central search as its only search form. Provider, category, and topic detail search preserves the visible scope. The mobile results header prioritizes input width and uses accessible icon controls.
+On results, category, topic, and provider pages, the only search form is in the header. The homepage uses the central search as its only search form. Illustrative placeholders animate only while the field is empty and unfocused. Reduced-motion users get a stable placeholder. The accessible field label stays constant. Provider, category, and topic detail search preserves the visible scope. The mobile results header prioritizes input width and uses accessible icon controls.
 
 ## 3. Design tokens
 
@@ -51,16 +51,18 @@ Use actual counts and visibly distinguish a missing dataset, unavailable categor
 
 Cards retain title, provider, known instructor, price, original price, duration, difficulty, certificate status, content type, topics, source link, and collection date where available. Zero is «رایگان», null is «قیمت نامشخص». Related topics are based on taxonomy or verified catalog metadata.
 
+Use «وب‌سایت رسمی ارائه‌دهنده» for the provider registry URL and «مشاهده در سایت ارائه‌دهنده» for the original course URL. Mark both external destinations with an external-link icon.
+
 ## 5. Global Learning Advisor
 
-Mount the launcher and panel with a session-scoped provider in the root layout. Every public page inherits access, including future comparison routes. The desktop panel can minimize to the launcher. On mobile the expanded panel is full-screen. Roadmap navigation minimizes the panel and preserves the selected session. New conversation resets the current path. Clear conversation removes saved session state.
+Mount the launcher and panel with a session-scoped provider in the root layout. Every public page inherits access, including future comparison routes. The desktop panel can minimize to a compact bottom-left launcher. The desktop catalog reserves a left gutter for the launcher and keeps the filter sidebar on the right. On mobile the expanded panel is full-screen. Roadmap navigation minimizes the panel and preserves the selected session. New conversation resets the current path. Clear conversation removes saved session state.
 
-The current interface is explicitly labeled «پیش‌نمایش مسیرهای یادگیری». It renders predefined steps and internal search links, with contextual provider scoping that users can remove. The future conversational flow is specified in [AI_SPEC.md](AI_SPEC.md).
+The conversation panel includes Persian text input, response-source labels, suggested replies, roadmap cards and catalog-backed comparison links. Offline responses use the approved learning topics and deterministic filters. Desktop keeps the bottom-left panel and mobile uses the full viewport. [AI specification](AI_SPEC.md)
 
 ## 6. Personalization and disclosure
 
-Show recent queries locally only after a search has been made. Provide a clear-history action. Suggest standardized related topics and allow direct course search alongside grouped discovery. The footer identifies Torob Learn as an independent hiring challenge project and displays collection dates when available.
+Keep the existing on-device recent search tracking internally. The homepage stays focused on starting a search. Suggest standardized related topics and allow direct course search alongside grouped discovery. The footer identifies Torob Learn as an independent hiring challenge project and displays collection dates when available.
 
 ## 7. Verification
 
-Check desktop at 1440px and mobile at 390px in light and dark. Verify no horizontal viewport overflow, keyboard focus, dialog escape and focus return, search input placement, scoped navigation, persistent preferences, advisor state, and strict filters. Use isolated labeled fixtures for populated views.
+Check 1440px, 1024px, 768px, 390px, and 360px in light and dark. Verify sticky header dimensions, no horizontal overflow, hover continuity into the category panel, keyboard dismissal and focus return, drawer scrolling, search placement, placeholder lifecycle, scoped navigation, theme preferences, and advisor state. Use an isolated catalog copy for populated layouts.

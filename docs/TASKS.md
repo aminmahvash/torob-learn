@@ -243,31 +243,13 @@ Stop and request user approval.
 # TASK-007: Intelligent Query Parser
 
 Priority: P0
-Status: TODO
+Status: Implemented with deterministic fallback and mocked provider verification. Live Gemini evaluation awaits permitted credentials.
 
 ## Requirements
 
 Build a deterministic Persian query parser first.
 
-Expected output structure:
-
-{
-  "raw_query": "string",
-  "search_text": "string",
-  "goal_topics": [],
-  "known_skills": [],
-  "preferred_level": null,
-  "min_price_toman": null,
-  "max_price_toman": null,
-  "certificate_required": null,
-  "max_duration_minutes": null,
-  "content_type": null,
-  "delivery_mode": null,
-  "language": null,
-  "providers": [],
-  "needs_clarification": false,
-  "parser": "rule_based"
-}
+[The versioned application contract](AI_SPEC.md#6-intelligent-search-api) describes parser source, the interpreted goal and existing skills, structured filters and clarification signals.
 
 Rules:
 
@@ -278,9 +260,9 @@ Rules:
 - Preserve negations and upper/lower bounds.
 - Do not assume ambiguous price expressions.
 - Known skills are not automatically target topics.
-- Return null for unspecified constraints.
+- Omit unspecified constraints.
 
-Deferred live integration after deterministic search refinement:
+Backend implementation:
 
 - POST /api/parse
 - Server-side API credentials.
@@ -290,10 +272,7 @@ Deferred live integration after deterministic search refinement:
 - Limit query input length.
 - No sensitive information in logs.
 
-Allowed parser identifiers:
-
-- rule_based
-- llm
+Sources are rules, keyword, and gemini. Gemini is opt-in and disabled by default.
 
 ## Acceptance Criteria
 
@@ -308,7 +287,7 @@ Allowed parser identifiers:
 # TASK-008: Parser-Driven Filters and Ranking
 
 Priority: P0
-Status: TODO
+Status: Implemented with URL-backed interpretation and shared deterministic retrieval.
 
 ## Requirements
 
@@ -320,8 +299,7 @@ Use explicit constraints as hard filters.
 
 Use relevance as the primary ranking criterion.
 
-Use level preferences and topic matching as
-secondary ranking signals when supported by data.
+Use explicit levels as filters. An explicit academic topic can scope results to the correct registry group. Preserve BM25 relevance and the current sort behavior.
 
 Do not use price-per-hour as a primary quality signal.
 
@@ -380,7 +358,7 @@ Stop and request user approval.
 # TASK-010: Course Comparison
 
 Priority: P0
-Status: TODO
+Status: Implemented for two or three catalog courses.
 
 ## Requirements
 
@@ -534,7 +512,7 @@ Priority: P1/P2
 # TASK-015: AI Advisor Backend
 
 Priority: P0
-Status: TODO
+Status: Implemented with deterministic fallback and mocked Gemini validation. Eligible live verification is pending.
 Phase: 3.5
 
 Dependencies:
@@ -571,7 +549,7 @@ Acceptance criteria:
 # TASK-016: AI Advisor Interface
 
 Priority: P0
-Status: TODO
+Status: Implemented with session chat, cancellation, retry and private provider settings.
 Phase: 3.5
 
 Dependencies:
@@ -605,7 +583,7 @@ Acceptance criteria:
 # TASK-017: AI Advisor Evaluation
 
 Priority: P0
-Status: TODO
+Status: Local scenarios and mocked errors verified. Live model quality and latency remain unmeasured.
 Phase: 5
 
 Dependencies:
@@ -650,3 +628,13 @@ Phase: 1.5
 - The global advisor preview supports minimize/restore, session persistence, and deterministic course search links.
 - Desktop and mobile verification covers both themes, keyboard use, and empty and fixture-backed catalogs.
 - Lint, typecheck, tests, and build pass. Source feasibility and live integration await subsequent phases.
+# TASK-019: Verified Catalog Ingestion Workflow
+
+Priority: P0
+Status: DONE
+
+- Review availability evidence and keep inconclusive references in staging.
+- Validate manual input and write normalized outputs with provenance.
+- Merge source records, report conflicts, and dry-run publication.
+- Verify isolated app flows with real staging data and labeled price fixtures.
+- Keep the 25–30 manual paid-record target under TASK-011 until offers and reuse rights are documented.

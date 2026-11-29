@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { catalogMode, getCourseCatalog } from "../lib/courses/catalog.ts";
 import { validateCourses } from "../lib/courses/validate.ts";
 import fixtures from "./fixtures/courses.test-only.json" with { type: "json" };
 
@@ -56,4 +57,34 @@ test("rejects exact duplicate IDs", () => {
     () => validateCourses([fixtures[0], fixtures[0]]),
     /Duplicate course ID at courses\/1\/id: "fixture-python"/u,
   );
+});
+
+test("public production serves labeled demo catalog when production catalog is empty and blocks private modes", () => {
+  const saved = {
+    NODE_ENV: process.env.NODE_ENV,
+    TOROB_PRIVATE_DEV: process.env.TOROB_PRIVATE_DEV,
+    TOROB_CATALOG: process.env.TOROB_CATALOG,
+    TOROB_PUBLIC_DEMO: process.env.TOROB_PUBLIC_DEMO,
+  };
+  try {
+    Object.assign(process.env, { NODE_ENV: "production", TOROB_PRIVATE_DEV: "true", TOROB_CATALOG: "acquisition" });
+    delete process.env.TOROB_PUBLIC_DEMO;
+    assert.equal(catalogMode(), "demo");
+    process.env.TOROB_CATALOG = "reference";
+    assert.equal(catalogMode(), "demo");
+    const snapshot = getCourseCatalog();
+    assert.equal(snapshot.ok, true);
+    if (snapshot.ok) {
+      assert.equal(snapshot.catalog.mode, "demo");
+      assert.ok(snapshot.catalog.courses.length >= 12);
+      assert.ok(snapshot.catalog.courses.every((course) => course.source_url.startsWith("https://torob-learn-demo.invalid/")));
+    }
+    process.env.TOROB_PUBLIC_DEMO = "false";
+    assert.equal(catalogMode(), "production");
+  } finally {
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });

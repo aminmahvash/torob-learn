@@ -184,5 +184,105 @@
     "related_ids": [
       "physics_2_university"
     ]
+  },
+  {
+    "id": "linear_algebra",
+    "slug": "linear-algebra",
+    "title": "جبر خطی",
+    "english": "Linear algebra",
+    "aliases": [
+      "مبانی جبر خطی"
+    ],
+    "category_ids": [
+      "technology_math"
+    ],
+    "context": "technology",
+    "related_ids": []
+  },
+  {
+    "id": "statistics",
+    "slug": "statistics",
+    "title": "آمار و احتمال",
+    "english": "Statistics and probability",
+    "aliases": [
+      "آمار مقدماتی",
+      "probability"
+    ],
+    "category_ids": [
+      "technology_math"
+    ],
+    "context": "technology",
+    "related_ids": []
+  },
+  {
+    "id": "sql",
+    "slug": "sql",
+    "title": "پایگاه داده با SQL",
+    "english": "SQL",
+    "aliases": [
+      "اس کیو ال"
+    ],
+    "category_ids": [
+      "programming"
+    ],
+    "context": "technology",
+    "related_ids": []
+  },
+  {
+    "id": "accounting",
+    "slug": "accounting",
+    "title": "حسابداری",
+    "english": "Accounting",
+    "aliases": [
+      "حسابداری مقدماتی"
+    ],
+    "category_ids": [
+      "finance"
+    ],
+    "context": "general",
+    "related_ids": []
+  },
+  {
+    "id": "english",
+    "slug": "english",
+    "title": "زبان انگلیسی",
+    "english": "English language",
+    "aliases": [
+      "آموزش زبان انگلیسی"
+    ],
+    "category_ids": [
+      "english"
+    ],
+    "context": "general",
+    "related_ids": []
+  },
+  {
+    "id": "javascript",
+    "slug": "javascript",
+    "title": "جاوا اسکریپت",
+    "english": "JavaScript",
+    "aliases": [
+      "جاوااسکریپت"
+    ],
+    "category_ids": [
+      "web_development"
+    ],
+    "context": "technology",
+    "related_ids": []
+  },
+  {
+    "id": "web_foundations",
+    "slug": "web-foundations",
+    "title": "مبانی طراحی وب",
+    "english": "HTML and CSS",
+    "aliases": [
+      "HTML",
+      "CSS"
+    ],
+    "category_ids": [
+      "web_development"
+    ],
+    "context": "technology",
+    "related_ids": []
   }
 ]

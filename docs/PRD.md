@@ -1,7 +1,7 @@
 
 # Product Requirements Document
 
-## Torob Learn — ترب آموزش
+## Torob Learn — ترب لرن
 
 Version: 1.0
 Status: Discovery redesign foundation

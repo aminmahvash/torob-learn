@@ -1,0 +1,288 @@
+[
+  {
+    "course": {
+      "id": "fixture-python-free",
+      "title": "نمونهٔ آزمایشی پایتون مقدماتی رایگان",
+      "provider_id": "toplearn",
+      "source_url": "https://toplearn.com/torob-learn-test-only/python-free",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": 0,
+      "category_id": "programming",
+      "topic_ids": [
+        "python_beginner"
+      ],
+      "language": "fa",
+      "duration_minutes": "۱ ساعت و ۳۰ دقیقه",
+      "has_certificate": false
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://toplearn.com/torob-learn-test-only/python-free",
+      "price_verified_at": null,
+      "price_evidence_url": null,
+      "free_verified_at": "2025-06-02T09:00:00Z",
+      "free_verification_method": "provider_statement",
+      "free_evidence_url": "https://toplearn.com/torob-learn-test-only/python-free",
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-python-paid",
+      "title": "نمونهٔ آزمایشی پایتون مقدماتی با مدرک",
+      "provider_id": "faradars",
+      "source_url": "https://faradars.org/torob-learn-test-only/python-paid",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": "۱٬۲۰۰٬۰۰۰ تومان",
+      "category_id": "programming",
+      "topic_ids": [
+        "python_beginner"
+      ],
+      "language": "fa",
+      "duration_minutes": "۲:۳۰",
+      "has_certificate": true
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://faradars.org/torob-learn-test-only/python-paid",
+      "price_verified_at": "2025-06-02T09:00:00Z",
+      "price_evidence_url": "https://faradars.org/torob-learn-test-only/python-paid",
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-python-unknown",
+      "title": "نمونهٔ آزمایشی پایتون مقدماتی",
+      "provider_id": "maktabkhooneh",
+      "source_url": "https://maktabkhooneh.org/torob-learn-test-only/python-unknown",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": null,
+      "category_id": "programming",
+      "topic_ids": [
+        "python_beginner"
+      ],
+      "language": null,
+      "has_certificate": null
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://maktabkhooneh.org/torob-learn-test-only/python-unknown",
+      "price_verified_at": null,
+      "price_evidence_url": null,
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-ml-budget",
+      "title": "نمونهٔ آزمایشی یادگیری ماشین",
+      "provider_id": "maktabkhooneh",
+      "source_url": "https://maktabkhooneh.org/torob-learn-test-only/ml-budget",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": "۱۸۰۰۰۰۰۰ ریال",
+      "category_id": "machine_learning",
+      "topic_ids": [
+        "machine_learning"
+      ],
+      "language": "fa",
+      "duration_minutes": 220
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://maktabkhooneh.org/torob-learn-test-only/ml-budget",
+      "price_verified_at": "2025-06-02T09:00:00Z",
+      "price_evidence_url": "https://maktabkhooneh.org/torob-learn-test-only/ml-budget",
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-ml-high",
+      "title": "نمونهٔ آزمایشی یادگیری ماشین",
+      "provider_id": "faradars",
+      "source_url": "https://faradars.org/torob-learn-test-only/ml-high",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": 2500000,
+      "category_id": "machine_learning",
+      "topic_ids": [
+        "machine_learning"
+      ],
+      "language": "en",
+      "duration_minutes": 400
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://faradars.org/torob-learn-test-only/ml-high",
+      "price_verified_at": "2025-06-02T09:00:00Z",
+      "price_evidence_url": "https://faradars.org/torob-learn-test-only/ml-high",
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-physics-u1",
+      "title": "نمونهٔ آزمایشی فیزیک ۲ دانشگاهی",
+      "provider_id": "faradars",
+      "source_url": "https://faradars.org/torob-learn-test-only/physics-u1",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": 950000,
+      "category_id": "basic_sciences",
+      "topic_ids": [
+        "physics_2_university"
+      ],
+      "instructor": "مدرس آزمایشی الف"
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://faradars.org/torob-learn-test-only/physics-u1",
+      "price_verified_at": "2025-06-02T09:00:00Z",
+      "price_evidence_url": "https://faradars.org/torob-learn-test-only/physics-u1",
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-physics-u2",
+      "title": "نمونهٔ آزمایشی فیزیک ۲ دانشگاهی",
+      "provider_id": "maktabkhooneh",
+      "source_url": "https://maktabkhooneh.org/torob-learn-test-only/physics-u2",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": 1400000,
+      "category_id": "engineering",
+      "topic_ids": [
+        "physics_2_university"
+      ],
+      "instructor": "مدرس آزمایشی ب"
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://maktabkhooneh.org/torob-learn-test-only/physics-u2",
+      "price_verified_at": "2025-06-02T09:00:00Z",
+      "price_evidence_url": "https://maktabkhooneh.org/torob-learn-test-only/physics-u2",
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  },
+  {
+    "course": {
+      "id": "fixture-physics-school",
+      "title": "نمونهٔ آزمایشی فیزیک ۲ دبیرستان",
+      "provider_id": "toplearn",
+      "source_url": "https://toplearn.com/torob-learn-test-only/physics-school",
+      "content_type": "course",
+      "collected_at": "2025-06-02T09:00:00Z",
+      "collection_method": "manual",
+      "price_toman": null,
+      "category_id": "high_school",
+      "topic_ids": [
+        "physics_2_school"
+      ]
+    },
+    "verification": {
+      "status": "available",
+      "checked_at": "2025-06-02T09:00:00Z",
+      "method": "provider_statement",
+      "evidence_url": "https://toplearn.com/torob-learn-test-only/physics-school",
+      "price_verified_at": null,
+      "price_evidence_url": null,
+      "free_verified_at": null,
+      "free_verification_method": null,
+      "free_evidence_url": null,
+      "playlist": null,
+      "publication": {
+        "status": "approved",
+        "basis": "TEST ONLY. Synthetic proof for isolated checks.",
+        "evidence_url": "https://example.invalid/test-fixture"
+      },
+      "note": "TEST ONLY"
+    }
+  }
+]

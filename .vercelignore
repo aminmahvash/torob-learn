@@ -1,0 +1,20 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local build and tooling artifacts
+.vercel/
+.next/
+.idea/
+coverage/
+playwright-report/
+test-results/
+tatus
+
+# Private staging, incoming, and unverified collection data
+data/raw/
+data/tmp/
+data/staging/
+data/incoming/
+data/templates/

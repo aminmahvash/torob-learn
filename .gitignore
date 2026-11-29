@@ -61,3 +61,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Unverified local staging/incoming acquisition data and accidental dumps
+data/staging/
+data/incoming/
+tatus

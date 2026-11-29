@@ -1,0 +1,316 @@
+[
+  {
+    "id": "demo-python-basics",
+    "title": "نمونهٔ پایتون مقدماتی و تمرین",
+    "provider": "آموزشگاه خیالی الف",
+    "source_url": "https://torob-learn-demo.invalid/python-basics",
+    "price_toman": 0,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 180,
+    "level": "beginner",
+    "has_certificate": false,
+    "instructor": "مدرس نمونهٔ الف",
+    "language": "fa",
+    "topics": [
+      "متغیرها",
+      "توابع"
+    ],
+    "topic_ids": [
+      "python_beginner"
+    ],
+    "category_id": "programming",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-python-bootcamp",
+    "title": "نمونهٔ بوت‌کمپ پروژه‌محور پایتون",
+    "provider": "آموزشگاه خیالی ب",
+    "source_url": "https://torob-learn-demo.invalid/python-bootcamp",
+    "price_toman": 650000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "bootcamp",
+    "duration_minutes": 480,
+    "level": "beginner",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ ب",
+    "language": "fa",
+    "topics": [
+      "پایتون",
+      "ساختار داده"
+    ],
+    "topic_ids": [
+      "python_beginner"
+    ],
+    "category_id": "programming",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": true
+  },
+  {
+    "id": "demo-python-advanced",
+    "title": "نمونهٔ پایتون پیشرفته و شیءگرایی",
+    "provider": "آموزشگاه خیالی ج",
+    "source_url": "https://torob-learn-demo.invalid/python-advanced",
+    "price_toman": 950000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 620,
+    "level": "advanced",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ ج",
+    "language": "fa",
+    "topics": [
+      "پایتون",
+      "شیءگرایی"
+    ],
+    "topic_ids": [
+      "python_advanced"
+    ],
+    "category_id": "programming",
+    "delivery_mode": "hybrid",
+    "online_format": "live",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-machine-learning",
+    "title": "نمونهٔ یادگیری ماشین با تمرین رگرسیون",
+    "provider": "آموزشگاه خیالی الف",
+    "source_url": "https://torob-learn-demo.invalid/machine-learning",
+    "price_toman": 850000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 540,
+    "level": "intermediate",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ الف",
+    "language": "fa",
+    "topics": [
+      "رگرسیون",
+      "اعتبارسنجی"
+    ],
+    "topic_ids": [
+      "machine_learning"
+    ],
+    "category_id": "machine_learning",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": [
+      "پایتون",
+      "جبر خطی",
+      "آمار و احتمال"
+    ],
+    "project_based": true
+  },
+  {
+    "id": "demo-deep-learning",
+    "title": "نمونهٔ یادگیری عمیق و شبکه‌های عصبی",
+    "provider": "آموزشگاه خیالی ب",
+    "source_url": "https://torob-learn-demo.invalid/deep-learning",
+    "price_toman": 1400000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 720,
+    "level": "advanced",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ ب",
+    "language": "fa",
+    "topics": [
+      "شبکه عصبی"
+    ],
+    "topic_ids": [
+      "deep_learning"
+    ],
+    "category_id": "deep_learning",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": [
+      "یادگیری ماشین"
+    ],
+    "project_based": false
+  },
+  {
+    "id": "demo-linear-algebra",
+    "title": "نمونهٔ جبر خطی برای یادگیری ماشین",
+    "provider": "آموزشگاه خیالی ج",
+    "source_url": "https://torob-learn-demo.invalid/linear-algebra",
+    "price_toman": 0,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 240,
+    "level": "beginner",
+    "has_certificate": false,
+    "instructor": "مدرس نمونهٔ ج",
+    "language": "fa",
+    "topics": [
+      "بردار",
+      "ماتریس"
+    ],
+    "topic_ids": [
+      "linear_algebra"
+    ],
+    "category_id": "technology_math",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-statistics",
+    "title": "نمونهٔ آمار و احتمال برای تحلیل داده",
+    "provider": "آموزشگاه خیالی الف",
+    "source_url": "https://torob-learn-demo.invalid/statistics",
+    "price_toman": 275000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 330,
+    "level": "beginner",
+    "has_certificate": null,
+    "instructor": "مدرس نمونهٔ الف",
+    "language": "fa",
+    "topics": [
+      "احتمال",
+      "نمونه‌گیری"
+    ],
+    "topic_ids": [
+      "statistics"
+    ],
+    "category_id": "technology_math",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-react",
+    "title": "نمونهٔ ری‌اکت و ساخت رابط وب",
+    "provider": "آموزشگاه خیالی ب",
+    "source_url": "https://torob-learn-demo.invalid/react",
+    "price_toman": 720000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 510,
+    "level": "intermediate",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ ب",
+    "language": "fa",
+    "topics": [
+      "React",
+      "JavaScript"
+    ],
+    "topic_ids": [
+      "react"
+    ],
+    "category_id": "web_development",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": true
+  },
+  {
+    "id": "demo-sql",
+    "title": "نمونهٔ کوئری‌نویسی SQL",
+    "provider": "آموزشگاه خیالی ج",
+    "source_url": "https://torob-learn-demo.invalid/sql",
+    "price_toman": null,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 270,
+    "level": "beginner",
+    "has_certificate": null,
+    "instructor": "مدرس نمونهٔ ج",
+    "language": "fa",
+    "topics": [
+      "پایگاه داده"
+    ],
+    "topic_ids": [
+      "sql"
+    ],
+    "category_id": "programming",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-accounting",
+    "title": "نمونهٔ حسابداری مقدماتی و دفتر کل",
+    "provider": "آموزشگاه خیالی الف",
+    "source_url": "https://torob-learn-demo.invalid/accounting",
+    "price_toman": 550000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 420,
+    "level": "beginner",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ الف",
+    "language": "fa",
+    "topics": [
+      "ثبت حساب",
+      "دفتر کل"
+    ],
+    "topic_ids": [
+      "accounting"
+    ],
+    "category_id": "finance",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-physics",
+    "title": "نمونهٔ فیزیک ۲ دانشگاهی و الکترومغناطیس",
+    "provider": "آموزشگاه خیالی ب",
+    "source_url": "https://torob-learn-demo.invalid/physics",
+    "price_toman": 490000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 360,
+    "level": "intermediate",
+    "has_certificate": false,
+    "instructor": "مدرس نمونهٔ ب",
+    "language": "fa",
+    "topics": [
+      "میدان الکتریکی"
+    ],
+    "topic_ids": [
+      "physics_2_university"
+    ],
+    "category_id": "basic_sciences",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  },
+  {
+    "id": "demo-english",
+    "title": "نمونهٔ زبان انگلیسی و مکالمهٔ روزمره",
+    "provider": "آموزشگاه خیالی ج",
+    "source_url": "https://torob-learn-demo.invalid/english",
+    "price_toman": 300000,
+    "collected_at": "2026-11-26T00:00:00Z",
+    "content_type": "course",
+    "duration_minutes": 300,
+    "level": "beginner",
+    "has_certificate": true,
+    "instructor": "مدرس نمونهٔ ج",
+    "language": "fa",
+    "topics": [
+      "مکالمه"
+    ],
+    "topic_ids": [
+      "english"
+    ],
+    "category_id": "english",
+    "delivery_mode": "online",
+    "online_format": "recorded",
+    "prerequisites": null,
+    "project_based": false
+  }
+]

@@ -84,5 +84,5 @@ test("sorts known values first and exposes facets only where catalog data is ava
   assert.deepEqual(getFacets([], {}), []);
   assert.ok(!getFacets([react], {}).some((facet) => facet.key === "min_price" || facet.key === "province"));
   assert.ok(getFacets([advanced], {}).some((facet) => facet.key === "province"));
-  assert.ok(!getFacets([beginner], {}, true).some((facet) => facet.key === "provider"));
+  assert.ok(getFacets([beginner], {}, [beginner, advanced]).some((facet) => facet.key === "provider"));
 });

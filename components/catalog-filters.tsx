@@ -7,18 +7,19 @@ import { useState, type ReactNode, type SubmitEvent } from "react";
 import { parseBrowseNumber, type Facet } from "@/lib/discovery/browse";
 import { Dialog } from "./dialog";
 
-export function UrlForm({ path, className, children, onApply }: { path: string; className?: string; children: ReactNode; onApply?: () => void }) {
+export function UrlForm({ path, anchor, className, children, onApply }: { path: string; anchor?: string; className?: string; children: ReactNode; onApply?: () => void }) {
   const router = useRouter();
+  const hash = anchor ? "#" + anchor : "";
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const params = new URLSearchParams();
     for (const [key, value] of new FormData(event.currentTarget)) {
-      if (typeof value === "string" && value.trim()) params.set(key, value.trim());
+      if (typeof value === "string" && value.trim()) params.append(key, value.trim());
     }
-    router.push(params.size ? path + "?" + params : path);
+    router.push((params.size ? path + "?" + params : path) + hash);
     onApply?.();
   }
-  return <form action={path} method="get" className={className} onSubmit={submit}>{children}</form>;
+  return <form action={path + hash} method="get" className={className} onSubmit={submit}>{children}</form>;
 }
 
 type Location = { mode: string; province: string | null; city: string | null };
@@ -29,9 +30,11 @@ type FilterProps = {
   params: [string, string][];
   facets: Facet[];
   locations: Location[];
+  providerScoped: boolean;
+  missingPrice: boolean;
 };
 
-function Field({ facet, value, options = facet.options, onChange }: {
+export function CatalogFilterField({ facet, value, options = facet.options, onChange }: {
   facet: Facet; value?: string; options?: Facet["options"]; onChange?: (next: string) => void;
 }) {
   return (
@@ -59,6 +62,12 @@ function Field({ facet, value, options = facet.options, onChange }: {
   );
 }
 
+export function ProviderChoices({ facet, value: selected }: { facet: Facet; value?: string }) {
+  return facet.options.map(({ value, label }) => <label key={value} className="flex items-center gap-2 text-sm">
+    <input type="checkbox" name="provider" value={value} defaultChecked={selected?.split(",").includes(value)} />{label}
+  </label>);
+}
+
 function FilterGroup({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
     <details className="filter-group" open={open}>
@@ -68,7 +77,7 @@ function FilterGroup({ title, open, children }: { title: string; open?: boolean;
   );
 }
 
-function FilterForm({ path, active, params, facets, locations, onApply }: FilterProps & { onApply?: () => void }) {
+function FilterForm({ path, active, params, facets, locations, onApply, providerScoped, missingPrice }: FilterProps & { onApply?: () => void }) {
   const [mode, setMode] = useState(active.delivery ?? "");
   const [province, setProvince] = useState(active.province ?? "");
   const locationFacets = facets.filter((facet) => facet.group === "location");
@@ -82,14 +91,18 @@ function FilterForm({ path, active, params, facets, locations, onApply }: Filter
   return (
     <UrlForm path={path} className="filters-form" onApply={onApply}>
       {params.map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />)}
+      {missingPrice && <p className="filter-missing">قیمت تأییدشده برای این نتایج در دسترس نیست.</p>}
       {price.length > 0 && (
         <FilterGroup title="قیمت" open>
-          {price.map((facet) => <Field key={facet.key} facet={facet} value={active[facet.key]} />)}
+          {price.map((facet) => <CatalogFilterField key={facet.key} facet={facet} value={active[facet.key]} />)}
         </FilterGroup>
       )}
       {primary.map((facet) => (
         <FilterGroup title={facet.label} key={facet.key} open={Boolean(active[facet.key])}>
-          <Field facet={facet} value={active[facet.key]} onChange={facet.key === "delivery" ? setMode : undefined} />
+          {facet.key === "provider" ? <>
+            {providerScoped && <p className="filter-missing">انتخاب ارائه‌دهندهٔ دیگر، جست‌وجوی سراسری را با همان فیلتر باز می‌کند.</p>}
+            <ProviderChoices facet={facet} value={active.provider} />
+          </> : <CatalogFilterField facet={facet} value={active[facet.key]} onChange={facet.key === "delivery" ? setMode : undefined} />}
         </FilterGroup>
       ))}
       {showGeography ? (
@@ -100,16 +113,16 @@ function FilterForm({ path, active, params, facets, locations, onApply }: Filter
             ));
             if (!available.size) return active[facet.key]
               ? <input type="hidden" key={facet.key} name={facet.key} value={active[facet.key]} /> : null;
-            return <Field key={facet.key + (facet.key === "city" ? province : "")} facet={facet}
+            return <CatalogFilterField key={facet.key + (facet.key === "city" ? province : "")} facet={facet}
               options={facet.options.filter((option) => available.has(option.value))}
               value={active[facet.key]}
               onChange={facet.key === "province" ? setProvince : undefined} />;
           })}
         </FilterGroup>
-      ) : locationFacets.map(({ key }) => active[key] && <input key={key} type="hidden" name={key} value={active[key]} />)}
+      ) : mode !== "online" && locationFacets.map(({ key }) => active[key] && <input key={key} type="hidden" name={key} value={active[key]} />)}
       {advanced.length > 0 && (
         <FilterGroup title="فیلترهای بیشتر" open={advanced.some((facet) => active[facet.key])}>
-          {advanced.map((facet) => <Field key={facet.key} facet={facet} value={active[facet.key]} />)}
+          {advanced.map((facet) => <CatalogFilterField key={facet.key} facet={facet} value={active[facet.key]} />)}
         </FilterGroup>
       )}
       <button type="submit" className="solid-button filter-apply">اعمال فیلترها</button>
